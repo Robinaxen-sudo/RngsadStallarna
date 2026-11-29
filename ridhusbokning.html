@@ -336,11 +336,12 @@ for(let h=5; h<22; h++){
 
     slot.textContent =
     `${String(h).padStart(2,'0')}:00 - ${String(h+1).padStart(2,'0')}:00`;
+  slot.dataset.time = slot.textContent;
 
     timesContainer.appendChild(slot);
 
 }
-slot.dataset.time = slot.textContent;
+
 const slots =
 document.querySelectorAll('.slot');
 
