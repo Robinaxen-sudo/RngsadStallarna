@@ -371,7 +371,16 @@ document
 .addEventListener('submit', async (e) => {
 
     e.preventDefault();
+const { data: befintligaBokningar } = await db
+  .from('RIDHUS_BOKNINGAR')
+  .select('*')
+  .eq('datum', bookingDate.value)
+  .eq('tid', valdTid.value);
 
+if (befintligaBokningar.length >= 6) {
+  alert('⛔ Tiden är fullbokad (6/6 platser).');
+  return;
+}
     const bokning = {
 
         datum: bookingDate.value,
