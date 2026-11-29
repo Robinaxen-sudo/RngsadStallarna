@@ -378,7 +378,7 @@ const { data: befintligaBokningar } = await db
   .eq('tid', valdTid.value);
 
 if (befintligaBokningar.length >= 6) {
-  alert('⛔ Tiden är fullbokad (6/6 platser).');
+  alert('⛔ Tiden är fullbokad! (Endast 6 Ekipage).');
   return;
 }
     const bokning = {
