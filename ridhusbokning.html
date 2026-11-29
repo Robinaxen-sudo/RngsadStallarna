@@ -248,6 +248,7 @@ async function hamtaBokningar() {
   slot.classList.remove('booked');
 
 const tid = slot.dataset.time;
+   slot.innerHTML = tid;
 
   const antalBokningar =
    data.filter(b => b.tid === tid).length;
@@ -259,7 +260,7 @@ const tid = slot.dataset.time;
   if(antalBokningar >= 6){
 
   slot.innerHTML =
-`${tid}<br><strong>⛔ Fullbokat!</strong>`;
+`${tid}<br><strong>⛔ Fullbokat!</strong>`'';
 
    slot.style.background = '#7f1d1d';
    slot.style.borderColor = '#ef4444';
@@ -334,9 +335,10 @@ for(let h=5; h<22; h++){
     slot.className =
     'slot';
 
-    slot.textContent =
-    `${String(h).padStart(2,'0')}:00 - ${String(h+1).padStart(2,'0')}:00`;
-  slot.dataset.time = slot.textContent;
+slot.textContent =
+`${String(h).padStart(2,'0')}:00 - ${String(h+1).padStart(2,'0')}:00`;
+
+slot.dataset.time = slot.textContent;
 
     timesContainer.appendChild(slot);
 
