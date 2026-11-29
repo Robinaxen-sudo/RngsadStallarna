@@ -671,6 +671,36 @@ footer{
         left:100%;
     }
 }
+.stat-booking{
+    position:relative;
+    overflow:hidden;
+}
+
+.stat-booking::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-150%;
+    width:80%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(212,175,55,.45),
+        transparent
+    );
+    transform:skewX(-20deg);
+    animation:bookingCardGlow 3s linear infinite;
+}
+
+@keyframes bookingCardGlow{
+    from{
+        left:-150%;
+    }
+    to{
+        left:150%;
+    }
+}
 
 </style>
 
@@ -776,10 +806,11 @@ Ridhusbokning
 <h3>📍 Norrköping</h3>
 </div>
 
-<a href="ridhusbokning.html" class="stat-card stat-link">
+<a href="ridhusbokning.html" class="stat-card stat-link stat-booking">
 <h3>📆 Ridhusbokning</h3>
-    (Tryck här)
+(Tryck här)
 </a>
+
 
 </div>
 </section>
