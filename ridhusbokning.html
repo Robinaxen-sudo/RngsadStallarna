@@ -231,94 +231,41 @@ createClient(
 console.log('Supabase ansluten');
 async function hamtaBokningar() {
 
- const valtDatum = bookingDate.value;
+    const valtDatum = bookingDate.value;
 
- const { data, error } = await db
- .from('RIDHUS_BOKNINGAR')
- .select('*')
- .eq('datum', valtDatum);
+    const { data, error } = await db
+        .from('RIDHUS_BOKNINGAR')
+        .select('*')
+        .eq('datum', valtDatum);
 
- if(error){
-  console.error(error);
-  return;
- }
+    if(error){
+        console.error(error);
+        return;
+    }
 
- slots.forEach(slot => {
+    slots.forEach(slot => {
+        slot.style.background = '';
+        slot.style.borderColor = '';
+        slot.style.color = '';
+        slot.classList.remove('booked');
+    });
 
-  slot.classList.remove('booked');
+    data.forEach(bokning => {
 
-  const antalBokningar =
-   data.filter(b => b.tid === tid).length;
+        slots.forEach(slot => {
 
-  slot.style.background = '';
-  slot.style.borderColor = '';
-  slot.style.color = '';
+            if(slot.textContent === bokning.tid){
 
-  if(antalBokningar >= 6){
+                slot.style.background = '#7f1d1d';
+                slot.style.borderColor = '#ef4444';
+                slot.style.color = '#ffffff';
+                slot.classList.add('booked');
 
-  slot.innerHTML =
-`${tid}<br><strong>⛔ Fullbokat!</strong>`'';
+            }
 
-   slot.style.background = '#7f1d1d';
-   slot.style.borderColor = '#ef4444';
-   slot.style.color = '#fff';
+        });
 
-   slot.classList.add('booked');
-
-  }
-
-  else if(antalBokningar === 5){
-
-  slot.innerHTML =
-`${tid}<br><strong>5/6 bokade</strong>`;
-
-   slot.style.background = '#dc2626';
-   slot.style.borderColor = '#ef4444';
-   slot.style.color = '#fff';
-
-  }
-
-  else if(antalBokningar === 4){
-
-   slot.innerHTML =
-`${tid}<br><strong>4/6 bokade</strong>`;
-
-   slot.style.background = '#ea580c';
-   slot.style.borderColor = '#f97316';
-   slot.style.color = '#fff';
-
-  }
-
-  else if(antalBokningar === 3){
-
-   slot.innerHTML =
-`${tid}<br><strong>3/6 bokade</strong>`;
-
-   slot.style.background = '#f97316';
-   slot.style.borderColor = '#fb923c';
-   slot.style.color = '#fff';
-
-  }
-
-  else if(antalBokningar === 2){
-
- slot.innerHTML =
-`${tid}<br><strong>2/6 bokade</strong>`;
-
-   slot.style.background = '#eab308';
-   slot.style.borderColor = '#fde047';
-   slot.style.color = '#111';
-
-  }
-
-  else{
-
-   slot.innerHTML =
-   `${tid}<br><strong>${antalBokningar}/6 bokade</strong>`;
-
-  }
-
- });
+    });
 
 }
 const timesContainer =
@@ -332,10 +279,8 @@ for(let h=5; h<22; h++){
     slot.className =
     'slot';
 
-slot.textContent =
-`${String(h).padStart(2,'0')}:00 - ${String(h+1).padStart(2,'0')}:00`;
-
-slot.dataset.time = slot.textContent;
+    slot.textContent =
+    `${String(h).padStart(2,'0')}:00 - ${String(h+1).padStart(2,'0')}:00`;
 
     timesContainer.appendChild(slot);
 
@@ -353,15 +298,9 @@ document.getElementById('valdTid');
 slots.forEach(slot => {
 
     slot.addEventListener('click', () => {
-if (
- slot.classList.contains('booked') &&
- slot.dataset.count >= 6
-) {
-
- alert('Denna tid är fullbokad! Endast 6 ekipage samtidigt.');
-
- return;
-
+if (slot.classList.contains('booked')) {
+    alert('Denna tid är redan bokad. Välj en annan tid.');
+    return;
 }
         slots.forEach(s =>
             s.classList.remove('selected')
