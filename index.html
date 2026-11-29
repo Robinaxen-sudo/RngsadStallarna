@@ -640,6 +640,38 @@ footer{
     -webkit-text-fill-color:transparent;
     display:inline-block;
 }
+    .btn-booking{
+    position:relative;
+    overflow:hidden;
+    border:1px solid #D4AF37;
+}
+
+.btn-booking::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(212,175,55,.6),
+        transparent
+    );
+    animation:booking-glow 2.5s linear infinite;
+}
+
+@keyframes booking-glow{
+    from{
+        left:-100%;
+    }
+
+    to{
+        left:100%;
+    }
+}
+
 </style>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -705,7 +737,7 @@ Intresseanmälan
 Kontakt
 </a>
 
-<a href="ridhusbokning.html" class="btn btn-outline">
+<a href="ridhusbokning.html" class="btn btn-outline btn-booking">
 Ridhusbokning
 </a>
 
