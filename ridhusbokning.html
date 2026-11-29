@@ -247,9 +247,6 @@ async function hamtaBokningar() {
 
   slot.classList.remove('booked');
 
-const tid = slot.dataset.time;
-
-
   const antalBokningar =
    data.filter(b => b.tid === tid).length;
 
