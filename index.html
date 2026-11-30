@@ -300,9 +300,13 @@ color:black;
 
 @media(max-width:768px){
 
-    .stat-grid{
-        grid-template-columns:1fr 1fr;
-    }
+.stat-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:15px;
+    max-width:700px;
+    margin:0 auto;
+}
 
     .gallery{
         grid-template-columns:1fr;
