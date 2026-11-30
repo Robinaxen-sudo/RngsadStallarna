@@ -231,43 +231,74 @@ createClient(
 console.log('Supabase ansluten');
 async function hamtaBokningar() {
 
-    const valtDatum = bookingDate.value;
+ const valtDatum = bookingDate.value;
 
-    const { data, error } = await db
-        .from('RIDHUS_BOKNINGAR')
-        .select('*')
-        .eq('datum', valtDatum);
+ const { data, error } = await db
+ .from('RIDHUS_BOKNINGAR')
+ .select('*')
+ .eq('datum', valtDatum);
 
-    if(error){
-        console.error(error);
-        return;
-    }
+ if(error){
+  console.error(error);
+  return;
+ }
 
-    slots.forEach(slot => {
-        slot.style.background = '';
-        slot.style.borderColor = '';
-        slot.style.color = '';
-        slot.classList.remove('booked');
-    });
+ slots.forEach(slot => {
 
-    data.forEach(bokning => {
+  const tid = slot.dataset.time || slot.textContent;
 
-        slots.forEach(slot => {
+  const antalBokningar =
+  data.filter(b => b.tid === tid).length;
 
-            if(slot.textContent === bokning.tid){
+  slot.classList.remove('booked');
 
-                slot.style.background = '#7f1d1d';
-                slot.style.borderColor = '#ef4444';
-                slot.style.color = '#ffffff';
-                slot.classList.add('booked');
+  slot.style.background = '';
+  slot.style.borderColor = '';
+  slot.style.color = '';
 
-            }
+  if(antalBokningar >= 6){
 
-        });
+   slot.innerHTML =
+   `${tid}<br>⛔ Fullbokat`;
 
-    });
+   slot.style.background = '#7f1d1d';
+   slot.style.borderColor = '#ef4444';
+   slot.style.color = '#fff';
+
+   slot.classList.add('booked');
+
+  }
+
+  else{
+
+   slot.innerHTML =
+   `${tid}<br>${antalBokningar} av 6 ekipage`;
+
+   if(antalBokningar >= 5){
+
+    slot.style.background = '#dc2626';
+    slot.style.borderColor = '#ef4444';
+    slot.style.color = '#fff';
+
+   } else if(antalBokningar >= 4){
+
+    slot.style.background = '#ea580c';
+    slot.style.borderColor = '#fb923c';
+    slot.style.color = '#fff';
+
+   } else if(antalBokningar >= 2){
+
+    slot.style.background = '#eab308';
+    slot.style.borderColor = '#fde047';
+    slot.style.color = '#111';
+
+   }
+  }
+
+ });
 
 }
+
 const timesContainer =
 document.getElementById('times');
 
@@ -281,6 +312,7 @@ for(let h=5; h<22; h++){
 
     slot.textContent =
     `${String(h).padStart(2,'0')}:00 - ${String(h+1).padStart(2,'0')}:00`;
+slot.dataset.time = slot.textContent;
 
     timesContainer.appendChild(slot);
 
