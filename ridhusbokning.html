@@ -416,6 +416,10 @@ if (befintligaBokningar.length >= 6) {
 }
   console.log("VALD TID:", valdTid.value);
   
+  if (!valdTid.value) {
+  alert('Välj en tid först.');
+  return;
+}
     const bokning = {
 
         datum: bookingDate.value,
