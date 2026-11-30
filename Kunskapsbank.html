@@ -11,9 +11,28 @@ body{margin:0;background:#0b0b0b;color:#fff;font-family:Arial,sans-serif}
 h1{text-align:center;color:#D4AF37;font-size:3rem}
 p{text-align:center;color:#cfcfcf}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;margin-top:40px}
-.card{background:#151515;border:1px solid rgba(212,175,55,.2);padding:25px;border-radius:20px}
+.card{
+background:#151515;
+border:1px solid rgba(212,175,55,.2);
+padding:25px;
+border-radius:20px;
+text-decoration:none;
+color:white;
+transition:0.3s;
+}
+  .card:visited{
+color:white;
+}
+
+.card:hover{
+transform:translateY(-3px);
+border-color:#D4AF37;
+}
 .card h2{color:#D4AF37;margin-top:0}
-.card p{text-align:left}
+.card p{
+text-align:left;
+color:#cfcfcf;
+}
 .back{display:block;text-align:center;margin-top:40px;color:#D4AF37;text-decoration:none;font-weight:bold}
 #searchInput{
 width:100%;
