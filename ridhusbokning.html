@@ -341,8 +341,9 @@ if (slot.classList.contains('booked')) {
 
         slot.classList.add('selected');
 
-        selectedTime.textContent =
-        slot.textContent;
+        selectedTime.innerHTML =
+slot.innerHTML;
+
 
         valdTid.value =
 slot.dataset.time || slot.textContent;
