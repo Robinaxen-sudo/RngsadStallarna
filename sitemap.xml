@@ -2,15 +2,67 @@
 <urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
-    <loc>https://ringstadstallarna.se/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://ringstadstallarna.se/\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/ridhusbokning.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <loc>https://ringstadstallarna.se/Galleri.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Kunskapsbank.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Tack.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/ridhusbokning.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/inackordering.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/naturnara-hasthallning.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/mer-av-traningen.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/ridhuset-med-andra-ekipage.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/vanliga-fragor-stallplats.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/hastvalfard-i-fokus.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/stallplats-norrkoping.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/vad-kostar-det-att-ha-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/checklista-flytt-haststall.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/forsta-hasten.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/utrustning-ny-hastagare.html\</loc>
   </url>
 
 </urlset>
