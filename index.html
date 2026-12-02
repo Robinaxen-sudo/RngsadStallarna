@@ -1169,6 +1169,14 @@ Inackordering • Träning • Utbildning
 
 </script>
     
+    <script>
+document.querySelector('form').addEventListener('submit', function() {
+  gtag('event', 'generate_lead', {
+    form_name: 'Intresseanmälan'
+  });
+});
+</script>
+
 </main>
 </body>
 </html>
