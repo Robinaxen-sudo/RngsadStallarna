@@ -913,7 +913,7 @@ RingstadStallarna är en äldre hästanläggning belägen på Ringstad Gård i N
 <br>
 
 <p>
-Vi erbjuder professionell inackordering, träning och utbildning med fokus på kvalitet, trygghet och långsiktig utveckling för både hästar och ryttare.
+Vi erbjuder professionell inackordering & träning med fokus på kvalitet, trygghet och långsiktig utveckling för både hästar och ryttare.
 </p>
 
 </div>
@@ -1021,14 +1021,17 @@ Professionell träning för ryttare och hästar med individanpassat upplägg.
            name="from_name"
            value="RingstadStallarna">
 
+    <select name="box_losdrift" required>
+    <option value="" selected disabled>Box/Lösdrift</option>
+    <option value="Box">Box</option>
+    <option value="Lösdrift">Lösdrift</option>
+</select>
+
+    
     <input type="text"
            name="namn"
            placeholder="Namn"
            required>
-
-    <input type="text"
-           name="Box/Lösdrift"
-           placeholder="Box/Lösdrift">
 
     <input type="tel"
            name="telefon"
