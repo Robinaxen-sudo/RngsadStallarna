@@ -1,1178 +1,1843 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M3SVNP8D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-    
-</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>
-RingstadStallarna | Inackordering & Träning i Norrköping!
-</title>
-<meta name="description" content="RingstadStallarna erbjuder inackordering, träning och utbildning i Norrköping. Naturnära hästanläggning med fokus på hästvälfärd och utveckling.">
-
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <div class="hero-social-icons">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hovjournal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Hovjournal</title>
 
 <style>
-    .status-green{
-    background:#16a34a;
-    color:white;
-}
-
-.status-yellow{
-    background:#eab308;
-    color:black;
-}
-
-.status-orange{
-    background:#f97316;
-    color:white;
-}
-
-.status-red{
-    background:#dc2626;
-    color:white;
-}
-
-.status-full{
-    background:#7f1d1d;
-    color:white;
-}
-.occupancy{
-    display:inline-flex;
-    align-items:center;
-    gap:12px;
-    background:#f2f2f2;
-    color:#1a1a1a;
-    padding:12px 22px;
-    border-radius:999px;
-    font-weight:700;
-    font-size:.95rem;
-    margin-bottom:25px;
-    box-shadow:0 6px 20px rgba(0,0,0,.15);
-}
-.occupancy-card{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-}
-
-.occupancy-card h3{
-    margin:0;
-}
-.status-dot{
-    width:14px;
-    height:14px;
-    border-radius:50%;
-    background:#f59e0b;
-    box-shadow:0 0 10px #22c55e;
-    animation:pulse 2s infinite;
-}
-
-@keyframes pulse{
-    0%{
-        transform:scale(1);
-        opacity:1;
-    }
-
-    50%{
-        transform:scale(1.25);
-        opacity:.6;
-    }
-
-    100%{
-        transform:scale(1);
-        opacity:1;
-    }
-}
 :root{
---gold:#D4AF37;
---gold-light:#E8CB6D;
---dark:#0B0B0B;
---dark2:#151515;
---text:#F7F3ED;
---muted:#a7a7a7;
+  --bg:#0f1115;
+  --card:#181b1f;
+  --card-hover:#20242b;
+  --gold:#d4af37;
+  --text:#ffffff;
+  --muted:#9ea4ae;
+  --line:#2f343d;
+  --green:#35c759;
+  --orange:#ff9f0a;
+  --red:#ff453a;
 }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-html{
-scroll-behavior:smooth;
-}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 
 body{
-background:#0b0b0b;
-color:var(--text);
-font-family:'Inter',sans-serif;
-overflow-x:hidden;
-}
-
-section{
-padding:100px 8%;
-}
-
-h1,h2,h3{
-font-family:'Cormorant Garamond',serif;
-}
-
-.container{
-max-width:1400px;
-margin:auto;
-}
-.fa-facebook{
-    background:linear-gradient(
-        45deg,
-        #1877F2,
-        #3b82f6,
-        #60a5fa
-    );
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-    display:inline-block;
-}
-
-.fa-instagram{
-    background:linear-gradient(
-        45deg,
-        #f58529,
-        #dd2a7b,
-        #8134af,
-        #515bd4
-    );
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-    display:inline-block;
-}
-
-.fa-youtube{
-    background:linear-gradient(
-        45deg,
-        #ff0000,
-        #ff2a2a,
-        #ff5a5a
-    );
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-    display:inline-block;
-}
-
-HERO */
-.hero-divider{
- width:160px;
- height:1px;
- background:#8d8d8d;
- margin:35px auto;
- position:relative;
-}
-
-.hero-divider::after{
- content:"✦";
- position:absolute;
- top:-13px;
- left:50%;
- transform:translateX(-50%);
- color:#D4AF37;
- background:#080808;
- padding:0 14px;
- font-size:18px;
-}
-.hero{
- min-height:80vh;
- display:flex;
- align-items:flex-start;
- justify-content:center;
- text-align:center;
- padding:120px 25px 40px 25px;
- background:
- radial-gradient(circle at center,
- rgba(212,175,55,.12),
- transparent 50%),
- #080808;
-}
-
-.hero-content{
-    width:100%;
-    max-width:900px;
-    margin:0 auto;
-    overflow:hidden;
-}
-.logo{
-    width:110px;
-    display:block;
-    margin:0 auto 30px auto;
-    border-radius:18px;
-}
-
-body{
-    overflow-x:hidden;
-}
-
-.logo{
-    width:110px;
-}
-
-
-.badge{
-    display:inline-block;
-    padding:10px 18px;
-    border-radius:50px;
-    border:1px solid rgba(255,255,255,.05);
-    color:#D4AF37;
-    margin-bottom:25px;
-}
-
-.hero h1{
-    font-size:clamp(2.4rem,8vw,4.5rem);
-    line-height:1;
-    text-align:center;
-    word-break:normal;
-    overflow-wrap:normal;
-}
-
-
-.hero p{
-    font-size:1.1rem;
-    line-height:1.8;
-    color:#d0d0d0;
-    max-width:600px;
-    margin:auto;
-}
-
-.hero-buttons{
-    display:flex;
-    gap:18px;
-    justify-content:center;
-    margin-top:35px;
-    margin-bottom:50px;
-}
-
-
-.btn{
-    padding:12px 26px;
-    border-radius:999px;
-    font-weight:600;
-    transition:.3s;
-}
-
-
-.btn-gold{
-background:var(--gold);
-color:#000;
-}
-
-.btn-gold:hover{
-transform:translateY(-3px);
-}
-
-.btn-outline{
-border:1px solid rgba(255,255,255,.4);
-color:white;
-}
-
-.btn-outline:hover{
-background:white;
-color:black;
-}
-
-/* STATS */
-
-.stats{
-    margin-top:-180px;
-    position:relative;
-    z-index:10;
-}
-.stat-grid{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:15px;
-    max-width:450px;
-    margin:0 auto;
-}
-@media(max-width:768px){
-
-.form-info h2{
- font-size:2rem;
-}
-
-    .gallery{
-        grid-template-columns:1fr;
-    }
-
-    .hero-buttons{
-        flex-direction:column;
-    }
-
-    .hero-buttons .btn{
-        width:100%;
-    }
-
-}
-
-.stat-card{
-background:rgba(255,255,255,.05);
-backdrop-filter:blur(15px);
-border:1px solid rgba(255,255,255,.08);
-border-radius:24px;
-padding:30px;
-text-align:center;
-}
-
-.stat-card h3{
-color:var(--gold);
-font-size:1.4rem;
-}
-.stat-link{
-    text-decoration:none;
-    color:inherit;
-    display:block;
-    transition:.3s;
-}
-
-.stat-link:hover{
-    transform:translateY(-4px);
-    border-color:#D4AF37;
-}
-
-/* ABOUT */
-
-.about{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:60px;
-align-items:center;
-}
-
-.about-img{
-height:600px;
-border-radius:30px;
-background:url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1200&q=80');
-background-size:cover;
-background-position:center;
-}
-
-.title{
-text-align:center;
-margin-bottom:60px;
-}
-
-.title h2{
-font-size:4rem;
-color:var(--gold);
-}
-
-.about-content h2{
-    font-size:3rem;
-}
-
-.about-content p{
-font-size:1.1rem;
-color:#d1d1d1;
-line-height:1.9;
-}
-
-/* SERVICES */
-
-.services-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:30px;
-}
-
-.service{
-background:linear-gradient(145deg,#151515,#0d0d0d);
-border:1px solid rgba(212,175,55,.1);
-padding:40px;
-border-radius:30px;
-transition:.4s;
-}
-
-.service:hover{
-transform:translateY(-10px);
-border-color:var(--gold);
-}
-
-.service-icon{
-font-size:3rem;
-margin-bottom:20px;
-}
-
-.service h3{
-font-size:2rem;
-margin-bottom:15px;
-color:var(--gold);
-}
-
-.service p{
-color:#cfcfcf;
-line-height:1.8;
-}
-
-/* PARALLAX */
-
-.parallax{
-height:450px;
-background:
-linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.55)),
-url('https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1600&q=80');
-background-size:cover;
-background-position:center;
-background-attachment:fixed;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-}
-
-.parallax h2{
-font-size:4rem;
-max-width:900px;
-}
-
-/* GALLERY */
-
-.gallery{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:15px;
-}
-
-.gallery img{
-width:100%;
-height:320px;
-object-fit:cover;
-border-radius:20px;
-transition:.4s;
-}
-
-.gallery img:hover{
-transform:scale(1.03);
-}
-
-/* FORM */
-
-.form-wrapper{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:50px;
-background:linear-gradient(145deg,#151515,#0c0c0c);
-padding:50px;
-border-radius:30px;
-border:1px solid rgba(212,175,55,.15);
-}
-
-.form-info h2{
-    font-size:2.4rem;
-}
-
-.form-info p{
-color:#d0d0d0;
-line-height:1.8;
-}
-
-form{
-display:grid;
-gap:15px;
-}
-
-input,
-textarea,
-select{
-padding:16px;
-background:#101010;
-border:1px solid rgba(255,255,255,.1);
-color:white;
-border-radius:14px;
-font-size:1rem;
-}
-
-textarea{
-height:140px;
-resize:none;
-}
-
-button{
-padding:18px;
-border:none;
-background:var(--gold);
-font-size:1rem;
-font-weight:700;
-cursor:pointer;
-border-radius:14px;
-}
-
-/* CONTACT */
-
-.contact{
-text-align:center;
-}
-
-.contact-card{
-display:inline-block;
-padding:40px;
-background:#111;
-border-radius:24px;
-border:1px solid rgba(212,175,55,.15);
-}
-
-.contact-card h3{
-color:var(--gold);
-margin-bottom:20px;
-font-size:2.7rem;
-}
-
-.contact-card p{
-margin-bottom:10px;
-}
-
-/* FOOTER */
-
-footer{
-    text-align:center;
-    padding:30px 20px;
-    border-top:1px solid rgba(255,255,255,.08);
-}
-
-.footer-copy{
-    color:#8f8f8f;
-    font-size:.95rem;
-    letter-spacing:1px;
-    margin-bottom:8px;
-}
-
-.footer-services{
-    color:#D4AF37;
-    font-size:.9rem;
-    letter-spacing:.5px;
-}
-
-
-/* MOBILE */
-
-@media(max-width:768px){
-.stat-grid{
-    grid-template-columns:1fr;
-}
-    .form-info h2{
-        font-size:2rem;
-    }
-
-    .stat-grid,
-    .about,
-    .services-grid,
-    .form-wrapper{
-        grid-template-columns:1fr;
-    }
-
-    .gallery{
-        grid-template-columns:1fr 1fr;
-    }
-
-    .parallax h2{
-        font-size:2.3rem;
-    }
-
-    .about-img{
-        height:400px;
-    }
-
-}
-
-  .social-section{
-    text-align:center;
-    padding:8px 15px;
-    margin:0;
-}
-
-.social-section h2{
-    color:#D4AF37;
-    margin-bottom:15px;
-}
-
-.social-icons{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:60px;
-    width:fit-content;
-    margin:0 auto;
-}
-
-.social-icons a{
-    font-size:40px;
-    transition:0.3s;
-}
-
-.social-icons a:hover{
-    transform:scale(1.12);
-}
-
-
-.social-section p{
-    max-width:250px;
-    margin:0 auto;
-}
-
-.fa-facebook{
-    background:linear-gradient(
-        45deg,
-        #1877F2,
-        #3b82f6,
-        #60a5fa
-    );
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-    display:inline-block;
-}
-
-.fa-instagram{
-    background:linear-gradient(
-        45deg,
-        #f58529,
-        #dd2a7b,
-        #8134af,
-        #515bd4
-    );
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-    display:inline-block;
-}
-
-.fa-youtube{
-    background:linear-gradient(
-        45deg,
-        #ff0000,
-        #ff2a2a,
-        #ff5a5a
-    );
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-    display:inline-block;
-}
-    .btn-booking{
-    position:relative;
-    overflow:hidden;
-    border:1px solid #D4AF37;
-}
-
-.btn-booking::before{
-    content:"";
-    position:absolute;
-    top:0;
-    left:-100%;
-    width:100%;
-    height:100%;
-    background:linear-gradient(
-        90deg,
-        transparent,
-        rgba(212,175,55,.6),
-        transparent
-    );
-    animation:booking-glow 2.5s linear infinite;
-}
-
-@keyframes booking-glow{
-    from{
-        left:-100%;
-    }
-
-    to{
-        left:100%;
-    }
-}
-.stat-booking{
-    position:relative;
-    overflow:hidden;
-}
-
-.stat-booking::before{
-    content:"";
-    position:absolute;
-    top:0;
-    left:-150%;
-    width:80%;
-    height:100%;
-    background:linear-gradient(
-        90deg,
-        transparent,
-        rgba(212,175,55,.45),
-        transparent
-    );
-    transform:skewX(-20deg);
-    animation:bookingCardGlow 3s linear infinite;
-}
-
-@keyframes bookingCardGlow{
-    from{
-        left:-150%;
-    }
-    to{
-        left:150%;
-    }
-}
-.gallery-link{
-    display:inline-block;
-    margin-top:25px;
-    color:#D4AF37;
-    text-decoration:none;
-    font-weight:600;
-    letter-spacing:1px;
-    transition:.3s;
-}
-
-.gallery-link:hover{
-    color:#f5d76e;
-    transform:translateY(-2px);
-}
-    
-    .quick-menu{
-    display:flex;
-    justify-content:center;
-    gap:12px;
-    flex-wrap:wrap;
-    margin:25px 0;
-}
-
-.quick-menu a{
-    padding:10px 18px;
-    border:1px solid rgba(212,175,55,.35);
-    border-radius:999px;
-    text-decoration:none;
-    color:#D4AF37;
-    font-size:.9rem;
-    transition:.3s;
-}
-
-.quick-menu a:hover{
-    background:#D4AF37;
-    color:#111;
-    transform:translateY(-2px);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding-bottom:100px;
+}
+
+.container{max-width:700px;margin:auto;padding:20px;}
+
+.hero{margin-bottom:25px;}
+.hero h1{font-size:32px;color:var(--gold);}
+.hero p{color:var(--muted);margin-top:5px;}
+
+.view{display:none;}
+.view.active{display:block;}
+
+.dashboard{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:25px;}
+
+.card{
+  background:var(--card);
+  border:1px solid rgba(212,175,55,.15);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.stat-label{color:var(--muted);font-size:14px;margin-bottom:10px;}
+.stat-value{font-size:32px;font-weight:bold;color:var(--gold);}
+.stat-value.small{font-size:22px;}
+
+.section-title{margin:25px 0 15px;font-size:20px;}
+
+.horse-card{
+  background:var(--card);
+  border:1px solid rgba(212,175,55,.15);
+  border-radius:20px;
+  padding:18px;
+  margin-bottom:15px;
+}
+.horse-card:active{background:var(--card-hover);}
+.horse-name{font-size:22px;font-weight:bold;margin-bottom:10px;text-transform:uppercase;}
+.status{margin-bottom:12px;font-weight:600;}
+.status.ok{color:var(--green);}
+.status.soon{color:var(--orange);}
+.status.late{color:var(--red);}
+.status.none{color:var(--muted);}
+.info{color:var(--muted);margin:5px 0;}
+.notes{color:var(--muted);font-size:14px;margin-top:10px;font-style:italic;}
+
+.row{display:flex;gap:10px;margin-top:15px;}
+.row > *{flex:1;}
+
+.action-btn{
+  width:100%;
+  background:var(--gold);
+  color:#000;
+  border:none;
+  border-radius:15px;
+  padding:15px;
+  font-size:16px;
+  font-weight:bold;
+  margin-top:15px;
+  cursor:pointer;
+}
+.action-btn:active{opacity:.8;}
+.action-btn.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold);}
+.action-btn.danger{background:transparent;color:var(--red);border:1px solid var(--red);}
+.row .action-btn{margin-top:0;padding:12px;font-size:15px;}
+
+.timeline-item{
+  background:var(--card);
+  border-left:4px solid var(--gold);
+  padding:15px;
+  margin-bottom:12px;
+  border-radius:0 15px 15px 0;
+  position:relative;
+}
+.timeline-date{color:var(--gold);font-size:14px;margin-bottom:5px;}
+.timeline-title{font-weight:bold;}
+.timeline-text{color:var(--muted);margin-top:5px;}
+.timeline-del{
+  position:absolute;top:10px;right:12px;
+  background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:6px;
+}
+
+.empty{
+  text-align:center;color:var(--muted);padding:30px 10px;
+  border:1px dashed var(--line);border-radius:20px;
+}
+
+/* Filter chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:15px;}
+.chip{
+  flex:0 0 auto;padding:8px 14px;border-radius:20px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:14px;cursor:pointer;
+}
+.chip.active{background:var(--gold);color:#000;border-color:var(--gold);font-weight:bold;}
+
+/* Forms */
+label{display:block;color:var(--muted);font-size:14px;margin:14px 0 6px;}
+input,select,textarea{
+  width:100%;background:#0f1115;color:var(--text);
+  border:1px solid var(--line);border-radius:12px;
+  padding:13px;font-size:16px;font-family:inherit;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);}
+textarea{resize:vertical;min-height:80px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* Settings */
+.setting-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--line);gap:15px;
+}
+.setting-row:last-child{border-bottom:none;}
+.setting-row .name{font-weight:600;}
+.setting-row .desc{color:var(--muted);font-size:13px;margin-top:3px;}
+.setting-row input{width:90px;text-align:center;}
+
+/* Sheet (modal) */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);
+  display:none;align-items:flex-end;justify-content:center;z-index:50;
+}
+.overlay.open{display:flex;}
+.sheet{
+  background:var(--card);width:100%;max-width:700px;
+  border-radius:24px 24px 0 0;padding:22px 20px 30px;
+  max-height:90vh;overflow-y:auto;
+  border-top:1px solid rgba(212,175,55,.3);
+  animation:up .2s ease-out;
+}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:22px;color:var(--gold);margin-bottom:5px;}
+
+/* Bottom nav */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;width:100%;
+  background:#16191d;border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;
+  padding:10px 0 calc(10px + env(safe-area-inset-bottom));
+  z-index:40;
+}
+.nav-item{
+  text-align:center;color:var(--muted);font-size:12px;
+  background:none;border:none;cursor:pointer;flex:1;font-family:inherit;
+}
+.nav-item.active{color:var(--gold);}
+.nav-icon{font-size:22px;display:block;margin-bottom:4px;}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);
+  background:var(--gold);color:#000;padding:12px 20px;border-radius:25px;
+  font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:100;
+  max-width:90%;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.version{text-align:center;color:var(--muted);font-size:13px;margin-top:30px;}
+.hint{color:var(--muted);font-size:13px;line-height:1.45;margin-bottom:10px;}
+.btn-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
+.btn-row .action-btn{margin-top:0;flex:1;min-width:130px;padding:12px;font-size:15px;}
+.cloud-status{font-weight:600;margin-bottom:6px;}
+
+/* 2.2 – bilder */
+.avatar{width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:#0f1115 center/cover no-repeat;
+  border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:26px;}
+.horse-head{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+.horse-head .horse-name{margin-bottom:0;}
+.photo-edit{display:flex;align-items:center;gap:14px;margin-top:6px;}
+.photo-edit .avatar{width:76px;height:76px;flex-basis:76px;font-size:34px;}
+.photo-edit .btns{display:flex;flex-direction:column;gap:8px;flex:1;}
+.photo-edit .action-btn{margin-top:0;padding:10px;font-size:14px;}
+
+/* 2.2 – flikar + kalender */
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:18px;}
+.seg button{flex:1;background:none;border:none;color:var(--muted);padding:10px;border-radius:10px;
+  font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;}
+.seg button.active{background:var(--gold);color:#000;}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px;}
+.cal-head h2{font-size:20px;text-transform:capitalize;}
+.cal-nav{display:flex;gap:8px;}
+.cal-nav button{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:12px;
+  min-width:42px;height:42px;font-size:16px;cursor:pointer;font-family:inherit;padding:0 10px;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-dow{text-align:center;color:var(--muted);font-size:12px;padding:6px 0;}
+.cal-day{aspect-ratio:1/1;background:var(--card);border:1px solid transparent;border-radius:12px;color:var(--text);
+  font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  cursor:pointer;font-family:inherit;padding:0;}
+.cal-day.other{opacity:.35;}
+.cal-day.today{border-color:var(--gold);}
+.cal-day.sel{background:var(--gold);color:#000;font-weight:bold;}
+.cal-dots{display:flex;gap:3px;height:6px;}
+.cal-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+.cal-dot.ok{background:var(--green);}
+.cal-dot.soon{background:var(--orange);}
+.cal-dot.late{background:var(--red);}
+.cal-day.sel .cal-dot{box-shadow:0 0 0 1.5px #000;}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:12px;margin:14px 0 0;}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px;}
+.timeline-item.due{border-left-color:var(--green);}
+.timeline-item.due.soon{border-left-color:var(--orange);}
+.timeline-item.due.late{border-left-color:var(--red);}
+
+@media (max-width:600px){
+  .hero h1{font-size:28px;}
 }
 </style>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
-<main>
-  
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M3SVNP8D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-
-   <section class="social-section">
-       <div class="social-icons">
-
-<a href="https://instagram.com/ringstadstallarna" target="_blank">
-<i class="fab fa-instagram"></i>
-</a>
-
-<a href="https://facebook.com/RingstadStallarna" target="_blank">
-<i class="fab fa-facebook-f"></i>
-</a>
-
-<a href="https://youtube.com/@RingstadStallarna" target="_blank">
-<i class="fab fa-youtube"></i>
-</a>
-
-</div>
-
-<h2>Följ RingstadStallarna</h2>
-
-<p>
-Se livet på gården, träning, utbildning och våra hästar i vardagen.
-</p>
-
-</section>
-
-
-<!-- HERO -->
-
-<header class="hero">
-
-<div class="hero-content">
-
-<img src="Logo.JPG" alt="RingstadStallarna" class="logo">
- <div class="quick-menu">
-
-<a href="Galleri.html">Galleri</a>
-
-<a href="Kunskapsbank.html">Kunskapsbank</a>
-
-<a href="#kontakt">Kontakt</a>
-
-</div>
-
-<h1>RingstadStallarna</h1>
-
-<p>
-RingstadStallarna erbjuder inackordering & träning i Norrköping. <br> På Ringstad Gårds hästanläggning i Norrköping kombinerar vi hästvälfärd, naturnära miljö och professionell hästhållning för långsiktig utveckling av både häst och ryttare.
-</p>
-
-<div class="hero-divider"></div>
-
-<div class="hero-buttons">
-
-
-<a href="#intresse" class="btn btn-gold">
-Intresseanmälan
-</a>
-
-<a href="#kontakt" class="btn btn-outline">
-Kontakt
-</a>
-
-<a href="ridhusbokning.html" class="btn btn-outline btn-booking">
-Ridhusbokning
-</a>
-
-</div>
-
-</div>
-
-</header>
-
-
-<!-- STATS -->
-
-<div class="stat-grid">
-
-<div class="stat-card occupancy-card">
-
-<span class="status-dot"></span>
-
-<h2>Lediga Stallplatser - Begränsat antal</h2>
-    
-</div>
-
-<div class="stat-card">
-<h3>🐴 Hästvälfärd</h3>
-</div>
-
-<div class="stat-card">
-<h3>🌿 Naturnära</h3>
-</div>
-
-<div class="stat-card">
-<h3>🏆 Professionellt</h3>
-</div>
-
-<div class="stat-card">
-<h3>📍 Norrköping</h3>
-</div>
-
-<a href="ridhusbokning.html" class="stat-card stat-link stat-booking">
-<h3>📆 Ridhusbokning</h3>
-(Tryck här)
-</a>
-
-
-</div>
-</section>
-
-<!-- ABOUT -->
-
-<section>
 
 <div class="container">
 
-<div class="about">
-
-<div class="about-img"></div>
-
-<div class="about-content">
-
-<h2>Axén Häst AB</h2>
-
-<p>
-RingstadStallarna är en äldre hästanläggning belägen på Ringstad Gård i Norrköping.
-</p>
-
-<br>
-
-<p>
-Vi erbjuder professionell inackordering, träning och utbildning med fokus på kvalitet, trygghet och långsiktig utveckling för både hästar och ryttare.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- SERVICES -->
-
-<section>
-
-<div class="container">
-
-<div class="title">
-<h2>Våra Tjänster</h2>
-</div>
-
-<div class="services-grid">
-
-<div class="service">
-<div class="service-icon">🐎</div>
-<h3>Inackordering</h3>
-<p>
-Trygga stallplatser i en lugn och professionell miljö med fokus på omsorg och hästvälfärd.
-</p>
-</div>
-
-<div class="service">
-<div class="service-icon">🏆</div>
-<h3>Träning</h3>
-<p>
-Professionell träning för ryttare och hästar med individanpassat upplägg.
-</p>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- PARALLAX -->
-
-<section class="parallax">
-<h2>Där hästens välmående står i centrum</h2>
-</section>
-
-<!-- GALLERY -->
-
-<section>
-
-<div class="container">
-
-<div class="title">
-<h2>Galleri</h2>
-</div>
-
-<div class="gallery">
-
-<img src="IMG_0631.jpeg" alt="RingstadStallarna i Norrköping">
-<img src="IMG_0632.jpeg" alt="RingstadStallarna i Norrköping">
-<img src="IMG_0633.jpeg" alt="RingstadStallarna i Norrköping">
-<img src="IMG_0673.jpeg" alt="RingstadStallarna i Norrköping">
-
-</div>
-
-<a href="Galleri.html" class="gallery-link">
-→ Utforska hela galleriet 📜
-</a>
-
-</section>
-
-<!-- FORM -->
-
-<section id="intresse">
-
-<div class="container">
-
-<div class="form-wrapper">
-
-<div class="form-info">
-
-<h2>Intresseanmälan</h2>
-
-<p>
-Är du intresserad av stallplats eller vill veta mer om verksamheten? <br> Skicka en intresseanmälan så återkommer vi till dig.
-</p>
-
-</div>
-
-<form action="https://api.web3forms.com/submit" method="POST">
-
-    <input type="hidden"
-           name="access_key"
-           value="3265602e-a8ab-419d-ae82-3967f861ce07">
-
-    <input type="hidden"
-           name="subject"
-           value="Ny intresseanmälan - RingstadStallarna">
-
-    <input type="hidden"
-           name="from_name"
-           value="RingstadStallarna">
-
-    <input type="text"
-           name="namn"
-           placeholder="Namn"
-           required>
-
-    <input type="text"
-           name="Box/Lösdrift"
-           placeholder="Box/Lösdrift">
-
-    <input type="tel"
-           name="telefon"
-           placeholder="Telefon"
-           required>
-
-    <input type="email"
-           name="epost"
-           placeholder="E-post"
-           required>
-
-    <input type="text"
-           name="hastens_alder"
-           placeholder="Hästens ålder">
-
-    <label for="kon">Kön</label>
-<select id="kon" name="kon" required>
-    <option value="" selected disabled>Välj kön</option>
-        <option>Hingst</option>
-        <option>Valack</option>
-        <option>Sto</option>
-         <option>Sto & Valack</option>
-    </select>
-
-    <label for="inflyttning">Önskad inflyttning</label>
-<select id="inflyttning" name="inflyttning" required>
-        <option value="" selected disabled>Välj inflyttning</option>
-        <option>Omgående</option>
-        <option>Inom 2 veckor </option>
-        <option>Inom 1 månader</option>
-        <option>Inom 2 månader</option>
-        <option>Inom 3 månader</option>
-        <option>Vet ej ännu</option>
-    </select>
-
-    <label for="disciplin">Disciplin</label>
-<select id="disciplin" name="disciplin" required>
-        <option value="" selected disabled>Välj disciplin</option>
-        <option>Dressyr</option>
-        <option>Hoppning</option>
-        <option>Fälttävlan</option>
-        <option>Islandshäst</option>
-        <option>Western</option>
-        <option>Hobbyridning</option>
-        <option>Annat</option>
-    </select>
-
-    <textarea name="meddelande"
-              placeholder="Berätta gärna lite om dig och din häst(ar), Box/Lösdrift."></textarea>
-
-    <button type="submit">
-        Skicka förfrågan
-    </button>
-
-</form>
-</div>
-
-</div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section id="kontakt">
-
-<div class="container contact">
-
-<div class="contact-card">
-
-<h3>Kontaktuppgifter</h3>
-
-<p><strong>Axén Häst AB</strong></p>
-<p>Org.nr: 559303-8077</p>
-<p>Ringstad Gård 2</p>
-<p>605 99 Norrköping</p>
-
-<br>
-
-<p>📞 +46 70 720 84 29</p>
-<p>✉️ Susanne.axen20@gmail.com</p>
-<p>🌐 https://Ringstadstallarna.se</p>
-
-</div>
-
-</div>
-
-</section>
-
-<footer>
-
-<section class="social-section">
-
-  <h2>Följ oss</h2>
-
-  <div class="social-icons">
-
-   <a href="https://facebook.com/RingstadStallarna"
-   target="_blank"
-   rel="noopener"
-   aria-label="Följ Ringstad Stallarna på Facebook">
-      <i class="fa-brands fa-facebook"></i>
-    </a>
-
-    <a href="https://instagram.com/ringstadstallarna"
-   target="_blank"
-   rel="noopener"
-   aria-label="Följ Ringstad Stallarna på Instagram">
-      <i class="fa-brands fa-instagram"></i>
-    </a>
-
-    <a href="https://youtube.com/@RingstadStallarna"
-   target="_blank"
-   rel="noopener"
-   aria-label="Besök Ringstad Stallarnas YouTube-kanal">
-      <i class="fa-brands fa-youtube"></i>
-    </a>
-
+<!-- ============ DASHBOARD ============ -->
+<section class="view active" id="view-dashboard">
+  <div class="hero">
+    <h1>🐴 Hovjournal</h1>
+    <p id="heroSub">Välkommen till Hovjournal</p>
   </div>
 
+  <div class="dashboard">
+    <div class="card">
+      <div class="stat-label">Hästar</div>
+      <div class="stat-value" id="statHorses">0</div>
+    </div>
+    <div class="card" onclick="openCalendar()" style="cursor:pointer">
+      <div class="stat-label">Kommande (14 d)</div>
+      <div class="stat-value" id="statUpcoming">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Nästa åtgärd</div>
+      <div class="stat-value" id="statNext">–</div>
+    </div>
+    <div class="card">
+      <div class="stat-label">Molnstatus</div>
+      <div class="stat-value" id="statCloud">✓</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">⏰ Att göra</h2>
+  <div id="dashTodo"></div>
+
+  <h2 class="section-title">📜 Senaste aktivitet</h2>
+  <div id="dashRecent"></div>
 </section>
 
+<!-- ============ HÄSTAR ============ -->
+<section class="view" id="view-horses">
+  <div class="hero">
+    <h1>🐴 Hästar</h1>
+    <p>Dina hästar och deras hovstatus</p>
+  </div>
+  <div id="horseList"></div>
+  <button class="action-btn" onclick="openHorseSheet()">➕ Lägg till häst</button>
+</section>
 
-<footer>
+<!-- ============ HISTORIK ============ -->
+<section class="view" id="view-history">
+  <div class="hero">
+    <h1>📜 Historik</h1>
+    <p>Alla registrerade åtgärder</p>
+  </div>
+  <div class="seg">
+    <button id="tabList" class="active" onclick="setHistTab('list')">📜 Lista</button>
+    <button id="tabCal" onclick="setHistTab('cal')">📅 Kalender</button>
+  </div>
+  <div id="histListPane">
+  <div class="chips" id="historyChips"></div>
+  <div id="historyList"></div>
+  <button class="action-btn secondary" onclick="openEventSheet()">➕ Registrera åtgärd</button>
+  </div>
+  <div id="histCalPane" style="display:none"><div id="calBox"></div></div>
+</section>
 
-<div class="footer-copy">
-© 2026 RINGSTADSTALLARNA
+<!-- ============ INSTÄLLNINGAR ============ -->
+<section class="view" id="view-settings">
+  <div class="hero">
+    <h1>⚙️ Inställningar</h1>
+    <p>Anpassa Hovjournal</p>
+  </div>
+
+  <div class="card">
+    <div class="setting-row">
+      <div>
+        <div class="name">Stallnamn</div>
+        <div class="desc">Visas på startsidan</div>
+      </div>
+      <input type="text" id="setStable" style="width:160px;text-align:left" placeholder="Valfritt">
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="name">Skoning var</div>
+        <div class="desc">Standardintervall i veckor</div>
+      </div>
+      <input type="number" id="setShoeWeeks" min="1" max="26">
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="name">Hovkontroll var</div>
+        <div class="desc">Standardintervall i veckor</div>
+      </div>
+      <input type="number" id="setCheckWeeks" min="1" max="26">
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="name">Varna när</div>
+        <div class="desc">Dagar innan åtgärd markeras som "snart"</div>
+      </div>
+      <input type="number" id="setWarnDays" min="1" max="30">
+    </div>
+  </div>
+
+  <h2 class="section-title">💾 Data</h2>
+  <div class="card">
+    <div class="setting-row">
+      <div>
+        <div class="name">Lagring</div>
+        <div class="desc" id="storageInfo">Lokalt i webbläsaren</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">☁️ Molnsynk</h2>
+  <div class="card" id="cloudBox"></div>
+
+  <h2 class="section-title">🔔 Notiser</h2>
+  <div class="card" id="pushBox"></div>
+
+  <h2 class="section-title">🛟 Backup</h2>
+  <div class="card">
+    <div class="hint">Exportera allt till en fil, eller återställ från en tidigare fil. Appen sparar också automatiskt en säkerhetskopia på enheten före rensning, import och första molnsynk.</div>
+    <div class="btn-row">
+      <button class="action-btn" onclick="exportBackup()">⬇️ Exportera</button>
+      <button class="action-btn secondary" onclick="$('importFile').click()">⬆️ Importera</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+    <div id="cloudBackups" style="margin-top:16px"></div>
+    <div class="hint" id="snapInfo" style="margin-top:14px;margin-bottom:0"></div>
+    <div class="btn-row" id="snapBtn"></div>
+  </div>
+
+  <button class="action-btn danger" onclick="resetAll()">🗑️ Rensa all data på enheten</button>
+
+  <div class="version">Hovjournal <span id="verText"></span></div>
+</section>
 </div>
 
-<div class="footer-services">
-Inackordering • Träning • Utbildning
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-view="dashboard"><span class="nav-icon">🏠</span>Dashboard</button>
+  <button class="nav-item" data-view="horses"><span class="nav-icon">🐴</span>Hästar</button>
+  <button class="nav-item" id="navNew"><span class="nav-icon">➕</span>Ny</button>
+  <button class="nav-item" data-view="history"><span class="nav-icon">📜</span>Historik</button>
+  <button class="nav-item" data-view="settings"><span class="nav-icon">⚙️</span>Inställningar</button>
+</nav>
+
+<!-- ============ SHEET ============ -->
+<div class="overlay" id="overlay">
+  <div class="sheet" id="sheet"></div>
 </div>
 
-</footer>
+<div class="toast" id="toast"></div>
 
-</script>
-    
-    <script>
-document.querySelector('form').addEventListener('submit', function() {
-  gtag('event', 'generate_lead', {
-    form_name: 'Intresseanmälan'
+<script>
+/* =====================================================
+   HOVJOURNAL
+   Version 2.2.0 – hästbilder, kalender, pushnotiser.
+   2.1.0 – Supabase (inloggning + RLS), molnsynk
+   med sammanslagning (senaste ändring vinner), offline-
+   stöd, backup (export/import + säkerhetskopior).
+   (2.0.0: design, dashboard, navigation, hästkort,
+   historik, inställningar, localStorage.)
+   Planerat: –
+   ===================================================== */
+
+const APP_VERSION = "2.2.0";
+const STORAGE_KEY = "hovjournal_data";
+const BACKUP_KEY = "hovjournal_backups";
+const SCHEMA = 2;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/* ---------- Hjälpfunktioner ---------- */
+const $ = (id) => document.getElementById(id);
+
+function uid(){ // alltid giltigt UUID (krävs av Supabase)
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  const b = new Uint8Array(16);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(b);
+  else for (let i=0;i<16;i++) b[i] = Math.floor(Math.random()*256);
+  b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  const h = [...b].map(x => x.toString(16).padStart(2,"0")).join("");
+  return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20);
+}
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function todayISO(){
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function parseISO(s){ // lokal midnatt, undviker tidszonsfel
+  const [y,m,d] = s.split("-").map(Number);
+  return new Date(y, m-1, d);
+}
+function addDays(iso, days){
+  const d = parseISO(iso); d.setDate(d.getDate()+days);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function daysBetween(fromISO, toISO){
+  return Math.round((parseISO(toISO) - parseISO(fromISO)) / 86400000);
+}
+const MONTHS = ["januari","februari","mars","april","maj","juni","juli","augusti","september","oktober","november","december"];
+const MONTHS_SHORT = ["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
+function fmtLong(iso){ const d = parseISO(iso); return d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear(); }
+function fmtShort(iso){ const d = parseISO(iso); return d.getDate()+" "+MONTHS_SHORT[d.getMonth()]; }
+
+function blobToDataURL(blob){
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(r.error);
+    r.readAsDataURL(blob);
   });
+}
+/* Förminskar en vald bild till max 700 px (JPEG) så den sparas snabbt och tar lite plats */
+function resizeImage(file, max = 700, quality = 0.8){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); // PNG med transparens
+      ctx.drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", quality));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Kunde inte läsa bilden")); };
+    img.src = url;
+  });
+}
+
+/* ---------- Händelsetyper ---------- */
+const EVENT_TYPES = {
+  skoning:     { icon:"✅", label:"Skodd runtom" },
+  skoning_fram:{ icon:"⬆️", label:"Skodd fram" },
+  skoning_bak: { icon:"⬇️", label:"Skodd bak" },
+  verkning:    { icon:"✂️", label:"Verkad" },
+  hovkontroll: { icon:"🔍", label:"Hovkontroll" },
+  annat:       { icon:"📝", label:"Annat" }
+};
+/* Alla skoningstyper räknas som skoning när nästa skoning beräknas */
+const isShoeing = (type) => type === "skoning" || type === "skoning_fram" || type === "skoning_bak";
+
+/* =====================================================
+   STORE – all lagring går via detta lager.
+   Version 2.1 kopplar in Supabase i Cloud-objektet
+   utan att resten av appen behöver ändras.
+   ===================================================== */
+const DEFAULT_SETTINGS = {
+  stableName: "",
+  shoeWeeks: 6,
+  checkWeeks: 4,
+  warnDays: 7
+};
+
+const Store = {
+  state: null,
+
+  load(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw){
+        const data = JSON.parse(raw);
+        this.state = this.migrate(data);
+        return;
+      }
+    }catch(e){ console.error("Kunde inte läsa lagring", e); }
+    this.state = this.migrate(this.seed()); // migrate fyller i tombstones m.m.
+    this.persist();
+  },
+
+  migrate(data){
+    data.settings = Object.assign({}, DEFAULT_SETTINGS, data.settings || {});
+    data.horses = data.horses || [];
+    data.events = data.events || [];
+    data.tombstones = data.tombstones || [];
+    data.settingsUpdatedAt = data.settingsUpdatedAt || "1970-01-01T00:00:00.000Z";
+    data.schema = SCHEMA;
+    data.appVersion = APP_VERSION;
+    return data;
+  },
+
+  seed(){
+    const now = new Date().toISOString();
+    const bella = { id:uid(), name:"Bella", shoeWeeks:null, checkWeeks:null, notes:"", createdAt:now, updatedAt:now };
+    const storm = { id:uid(), name:"Storm", shoeWeeks:null, checkWeeks:null, notes:"", createdAt:now, updatedAt:now };
+    const ev = (horseId,type,date,note="") => ({ id:uid(), horseId, type, date, note, createdAt:now, updatedAt:now });
+    return {
+      schema: SCHEMA,
+      appVersion: APP_VERSION,
+      demo: true,
+      settings: Object.assign({}, DEFAULT_SETTINGS),
+      horses: [bella, storm],
+      events: [
+        ev(bella.id,"skoning", addDays(todayISO(), -28), "Skodd runtom"),
+        ev(bella.id,"hovkontroll", addDays(todayISO(), -14)),
+        ev(storm.id,"skoning", addDays(todayISO(), -35), "Skodd runtom"),
+        ev(storm.id,"hovkontroll", addDays(todayISO(), -10))
+      ]
+    };
+  },
+
+  /* Sparar lokalt utan att trigga molnsynk (används av synken själv) */
+  persist(){
+    try{
+      this.state.updatedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state));
+    }catch(e){
+      toast("⚠️ Kunde inte spara (lagring full?)");
+      console.error(e);
+    }
+  },
+
+  /* Användarändring: spara lokalt + köa molnsynk */
+  save(){
+    this.state.demo = false;
+    this.persist();
+    Cloud.onChange();
+  },
+
+  /* Säkerhetskopior på enheten (senaste 3) */
+  snapshot(label){
+    try{
+      const arr = this.snapshots();
+      const copy = JSON.parse(JSON.stringify(this.state));
+      (copy.horses || []).forEach(h => { delete h.photo; }); // bilder ligger i molnet/exporten – spara plats
+      arr.unshift({ at:new Date().toISOString(), label, data:copy });
+      localStorage.setItem(BACKUP_KEY, JSON.stringify(arr.slice(0,3)));
+    }catch(e){ console.warn("Kunde inte spara säkerhetskopia", e); }
+  },
+  snapshots(){
+    try{ return JSON.parse(localStorage.getItem(BACKUP_KEY) || "[]"); }catch(e){ return []; }
+  },
+
+  /* Slår ihop externa data (import/återställning) – nyaste ändring vinner.
+     Borttagna poster som finns i importen återställs. */
+  mergeData(data){
+    const st = this.state, now = new Date().toISOString();
+    const tms = x => { const t = Date.parse(x || ""); return isNaN(t) ? 0 : t; };
+    const tomb = new Set(st.tombstones.map(t => t.table+":"+t.id));
+    let n = 0;
+    const apply = (table, arr, items, valid) => {
+      for (const it of (Array.isArray(items) ? items : [])){
+        if (!it || !UUID_RE.test(it.id || "") || !valid(it)) continue;
+        const i = arr.findIndex(x => x.id === it.id);
+        const wasDeleted = tomb.has(table+":"+it.id);
+        if (i < 0 || wasDeleted || tms(it.updatedAt) > tms(arr[i].updatedAt)){
+          const copy = Object.assign({}, it, {
+            createdAt: it.createdAt || now,
+            updatedAt: (wasDeleted || i < 0) ? now : (it.updatedAt || now)
+          });
+          if (i < 0) arr.push(copy); else arr[i] = copy;
+          if (wasDeleted) st.tombstones = st.tombstones.filter(t => !(t.table === table && t.id === it.id));
+          n++;
+        }
+      }
+    };
+    apply("horses", st.horses, data.horses, h => typeof h.name === "string" && h.name);
+    const ids = new Set(st.horses.map(h => h.id));
+    apply("events", st.events, data.events, e => ids.has(e.horseId) && /^\d{4}-\d{2}-\d{2}$/.test(e.date || "") && EVENT_TYPES[e.type]);
+    if (data.settings && typeof data.settings === "object"){
+      st.settings = Object.assign({}, st.settings, data.settings);
+      st.settingsUpdatedAt = now;
+    }
+    this.save();
+    return n;
+  },
+
+  /* Horses */
+  horse(id){ return this.state.horses.find(h => h.id === id); },
+  addHorse(data){
+    const now = new Date().toISOString();
+    const h = Object.assign({ id:uid(), createdAt:now, updatedAt:now }, data);
+    this.state.horses.push(h);
+    this.save();
+    return h;
+  },
+  updateHorse(id, data){
+    const h = this.horse(id);
+    if (!h) return;
+    Object.assign(h, data, { updatedAt:new Date().toISOString() });
+    this.save();
+  },
+  deleteHorse(id){
+    const now = new Date().toISOString();
+    const h = this.horse(id);
+    if (h) this.state.tombstones.push({ table:"horses", id, deletedAt:now, row:h });
+    this.state.events.filter(e => e.horseId === id)
+      .forEach(e => this.state.tombstones.push({ table:"events", id:e.id, deletedAt:now, row:e }));
+    this.state.horses = this.state.horses.filter(x => x.id !== id);
+    this.state.events = this.state.events.filter(e => e.horseId !== id);
+    this.save();
+  },
+
+  /* Events */
+  addEvent(data){
+    const now = new Date().toISOString();
+    const e = Object.assign({ id:uid(), createdAt:now, updatedAt:now }, data);
+    this.state.events.push(e);
+    this.save();
+    return e;
+  },
+  deleteEvent(id){
+    const e = this.state.events.find(x => x.id === id);
+    if (e) this.state.tombstones.push({ table:"events", id, deletedAt:new Date().toISOString(), row:e });
+    this.state.events = this.state.events.filter(x => x.id !== id);
+    this.save();
+  },
+  sortedEvents(horseId=null){
+    return this.state.events
+      .filter(e => !horseId || e.horseId === horseId)
+      .sort((a,b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt));
+  },
+
+  /* Inställningar */
+  setSetting(key, value){
+    this.state.settings[key] = value;
+    this.state.settingsUpdatedAt = new Date().toISOString();
+    this.save();
+  },
+
+  reset(){
+    localStorage.removeItem(STORAGE_KEY);
+    this.state = {
+      schema:SCHEMA, appVersion:APP_VERSION, settings:Object.assign({}, DEFAULT_SETTINGS),
+      settingsUpdatedAt:"1970-01-01T00:00:00.000Z", tombstones:[], horses:[], events:[]
+    };
+    this.persist();
+  }
+};
+
+/* =====================================================
+   CLOUD – Supabase (inloggning + synk)
+   Fyll i dina nycklar här, ELLER skriv in dem i
+   Inställningar → Molnsynk (sparas då på enheten).
+   Använd den publika "anon"/"publishable" nyckeln –
+   aldrig service_role.
+   ===================================================== */
+const SUPABASE_URL = "https://mrtcqpojaqqqwfvyqqzz.supabase.co";       // t.ex. https://abcdxyz.supabase.co
+const SUPABASE_ANON_KEY = "sb_publishable_ob6yF7fTC-ZUAG8Z16c1ZQ__tsG9IIy";  // anon / publishable key
+const CLOUD_CFG_KEY = "hovjournal_cloud";
+const PHOTO_BUCKET = "horse-photos";
+const VAPID_PUBLIC_KEY = "BLMuRXaujiL8J3CSeSGLpRr83DSQCP7C3Icj3zrWwX4aUHuSdUKbkGIFgTWjALDj876I9jVyzSmJJmQKjJjvaJ8"; // publik nyckel för pushnotiser
+
+const isoOf = (x) => new Date(x).toISOString();
+const tsOf  = (x) => { const t = Date.parse(x || ""); return isNaN(t) ? 0 : t; };
+
+/* Mappning lokalt (camelCase) <-> databas (snake_case) */
+const Rows = {
+  horses: {
+    to: (h, u) => ({ id:h.id, user_id:u, name:h.name, shoe_weeks:h.shoeWeeks || null, check_weeks:h.checkWeeks || null, photo_path:h.photoPath || null,
+                     notes:h.notes || "", created_at:h.createdAt, updated_at:h.updatedAt, deleted_at:null }),
+    from: (r) => ({ id:r.id, name:r.name, shoeWeeks:r.shoe_weeks, checkWeeks:r.check_weeks, photoPath:r.photo_path || null, notes:r.notes || "",
+                    createdAt:isoOf(r.created_at), updatedAt:isoOf(r.updated_at) })
+  },
+  events: {
+    to: (e, u) => ({ id:e.id, user_id:u, horse_id:e.horseId, type:e.type, event_date:e.date, note:e.note || "",
+                     created_at:e.createdAt, updated_at:e.updatedAt, deleted_at:null }),
+    from: (r) => ({ id:r.id, horseId:r.horse_id, type:r.type, date:r.event_date, note:r.note || "",
+                    createdAt:isoOf(r.created_at), updatedAt:isoOf(r.updated_at) })
+  }
+};
+
+const Cloud = {
+  client: null,
+  user: null,
+  enabled: false,          // true när inloggad
+  status: "local",         // local | syncing | synced | offline | error
+  error: "",
+  lastSync: null,
+  timer: null,
+  busy: false,
+  again: false,
+  listening: false,
+
+  cfg(){
+    let c = { url:SUPABASE_URL, key:SUPABASE_ANON_KEY };
+    if (!c.url || !c.key){
+      try{
+        const s = JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || "{}");
+        c = { url:s.url || "", key:s.key || "" };
+      }catch(e){}
+    }
+    return c;
+  },
+  configured(){ const c = this.cfg(); return !!(c.url && c.key); },
+  fromCode(){ return !!(SUPABASE_URL && SUPABASE_ANON_KEY); },
+
+  async init(){
+    this.enabled = false;
+    if (!this.configured() || !window.supabase){ this.setStatus("local"); renderCloudBox(); return; }
+    const c = this.cfg();
+    try{
+      this.client = window.supabase.createClient(c.url, c.key, { auth:{ persistSession:true, autoRefreshToken:true } });
+      const { data } = await this.client.auth.getSession();
+      this.user = data.session ? data.session.user : null;
+      this.client.auth.onAuthStateChange((ev, session) => { this.user = session ? session.user : null; });
+    }catch(e){
+      this.setStatus("error", e.message);
+      renderCloudBox();
+      return;
+    }
+    this.enabled = !!this.user;
+    renderCloudBox();
+    if (!this.listening){
+      this.listening = true;
+      window.addEventListener("online", () => this.sync());
+      window.addEventListener("offline", () => { if (this.enabled) this.setStatus("offline"); });
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) this.sync(); });
+    }
+    if (this.enabled) this.sync(); else this.setStatus("local");
+  },
+
+  icon(){
+    return { local:"💾", syncing:"🔄", synced:"☁️✓", offline:"📴", error:"⚠️" }[this.status] || "💾";
+  },
+  statusText(){
+    if (this.status === "synced") return "☁️ Synkad" + (this.lastSync ? " kl " + this.lastSync : "");
+    if (this.status === "syncing") return "🔄 Synkar…";
+    if (this.status === "offline") return "📴 Offline – synkar när du är online";
+    if (this.status === "error") return "⚠️ " + (this.error || "Synkfel");
+    return "💾 Endast lokalt";
+  },
+  setStatus(s, err){
+    this.status = s;
+    this.error = err || "";
+    const dash = $("statCloud"); if (dash) dash.textContent = this.icon();
+    const line = $("cloudStatus"); if (line) line.textContent = this.statusText();
+  },
+
+  /* ---- Auth ---- */
+  async signIn(email, password){
+    const { data, error } = await this.client.auth.signInWithPassword({ email, password });
+    if (error){ toast("⚠️ " + error.message); return; }
+    this.user = data.user; this.enabled = true;
+    renderCloudBox(); toast("Inloggad"); this.sync();
+  },
+  async signUp(email, password){
+    const { data, error } = await this.client.auth.signUp({ email, password });
+    if (error){ toast("⚠️ " + error.message); return; }
+    if (data.session){
+      this.user = data.user; this.enabled = true;
+      renderCloudBox(); toast("Konto skapat"); this.sync();
+    } else {
+      toast("Konto skapat – bekräfta din e-post och logga in");
+    }
+  },
+  async signOut(){
+    await Push.disable(true); // sluta ta emot notiser för det här kontot på enheten
+    await this.client.auth.signOut();
+    this.user = null; this.enabled = false;
+    this.setStatus("local");
+    renderCloudBox(); toast("Utloggad – data finns kvar lokalt");
+  },
+
+  /* ---- Synk ---- */
+  onChange(){
+    if (!this.enabled) return;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.sync(), 1500);
+  },
+
+  /* Slår ihop lokal och fjärrdata: senaste ändring vinner.
+     Returnerar ny lista + rader som ska skickas till molnet. */
+  mergeTable(kind, local, remoteRows, tombIds){
+    const R = Rows[kind];
+    const out = new Map(local.map(x => [x.id, x]));
+    const push = [];
+    const seen = new Set();
+    for (const r of remoteRows){
+      seen.add(r.id);
+      if (tombIds.has(r.id)) continue; // borttagen lokalt – skickas nedan
+      const l = out.get(r.id);
+      if (r.deleted_at){
+        if (l && tsOf(l.updatedAt) > tsOf(r.deleted_at)) push.push(l); // ändrad efter borttagning
+        else out.delete(r.id);
+      } else if (!l || tsOf(r.updated_at) > tsOf(l.updatedAt)){
+        const nv = R.from(r);
+        if (l && nv.photoPath && l.photoPath === nv.photoPath) nv.photo = l.photo; // behåll lokalt bildcache
+        out.set(r.id, nv);
+      } else if (tsOf(l.updatedAt) > tsOf(r.updated_at)){
+        push.push(l);
+      }
+    }
+    for (const l of out.values()) if (!seen.has(l.id)) push.push(l);
+    return { list:[...out.values()], push };
+  },
+
+  /* ---- Molnbackup (tabellen "backups" i Supabase) ---- */
+  backupPayload(){
+    const s = Store.state;
+    const horses = s.horses.map(h => {
+      const c = Object.assign({}, h);
+      delete c.photo; delete c.photoPending; delete c.photoOldPath; // bilder ligger i Storage
+      return c;
+    });
+    return { app:"hovjournal", version:APP_VERSION, settings:s.settings, horses, events:s.events };
+  },
+  async backupNow(kind, label){
+    if (!this.enabled) throw new Error("Logga in först");
+    const d = this.backupPayload();
+    const { error } = await this.client.from("backups").insert({
+      kind: kind || "manual",
+      label: label || (kind === "auto" ? "Automatisk backup" : "Manuell backup"),
+      horses_count: d.horses.length,
+      events_count: d.events.length,
+      data: d
+    });
+    if (error) throw error;
+    await this.pruneBackups();
+  },
+  async pruneBackups(){ // behåll de 20 senaste
+    const { data } = await this.client.from("backups").select("id").order("created_at", { ascending:false }).range(20, 500);
+    if (data && data.length) await this.client.from("backups").delete().in("id", data.map(x => x.id));
+  },
+  async listBackups(){
+    const { data, error } = await this.client.from("backups")
+      .select("id,created_at,label,kind,horses_count,events_count").order("created_at", { ascending:false }).limit(20);
+    if (error) throw error;
+    return data || [];
+  },
+  async restoreBackup(id){
+    const { data, error } = await this.client.from("backups").select("data").eq("id", id).single();
+    if (error) throw error;
+    Store.snapshot("före återställning från molnet");
+    return Store.mergeData(data.data);
+  },
+  async deleteBackup(id){
+    const { error } = await this.client.from("backups").delete().eq("id", id);
+    if (error) throw error;
+  },
+  lastAutoCheck: 0,
+  async autoBackup(){ // högst en automatisk backup per dygn
+    if (Date.now() - this.lastAutoCheck < 3600000) return;
+    this.lastAutoCheck = Date.now();
+    try{
+      const s = Store.state;
+      if (!s.horses.length && !s.events.length) return;
+      const { data } = await this.client.from("backups").select("created_at").order("created_at", { ascending:false }).limit(1);
+      const last = data && data[0] ? Date.parse(data[0].created_at) : 0;
+      if (Date.now() - last > 20 * 3600000){ await this.backupNow("auto"); renderCloudBackups(); }
+    }catch(e){ console.warn("Automatisk molnbackup misslyckades", e); }
+  },
+
+  /* Laddar upp nya/ändrade hästbilder och tar bort gamla ur Storage */
+  async uploadPhotos(){
+    const st = Store.state;
+    let changed = false;
+    for (const h of st.horses){
+      try{
+        if (h.photoPending && h.photo){
+          const blob = await (await fetch(h.photo)).blob();
+          const path = this.user.id + "/" + h.id + "-" + Date.now() + ".jpg";
+          const { error } = await this.client.storage.from(PHOTO_BUCKET).upload(path, blob, { contentType:"image/jpeg", upsert:false });
+          if (error) throw error;
+          const old = h.photoPath;
+          h.photoPath = path; h.photoPending = false; h.updatedAt = new Date().toISOString();
+          changed = true;
+          if (old) await this.client.storage.from(PHOTO_BUCKET).remove([old]);
+        } else if (h.photoOldPath){
+          const { error } = await this.client.storage.from(PHOTO_BUCKET).remove([h.photoOldPath]);
+          if (error) throw error;
+          h.photoOldPath = null; changed = true;
+        }
+      }catch(err){ console.warn("Bildsynk misslyckades för", h.name, err); }
+    }
+    if (changed) Store.persist();
+  },
+
+  /* Hämtar bilder som finns i molnet men saknas på den här enheten */
+  async fetchPhotos(){
+    const st = Store.state;
+    let changed = false;
+    for (const h of st.horses){
+      if (!h.photoPath || h.photo) continue;
+      try{
+        const { data, error } = await this.client.storage.from(PHOTO_BUCKET).download(h.photoPath);
+        if (error) throw error;
+        h.photo = await blobToDataURL(data);
+        changed = true;
+      }catch(err){ console.warn("Kunde inte hämta bild för", h.name, err); }
+    }
+    if (changed){ Store.persist(); render(); }
+  },
+
+  async upsert(table, rows){
+    for (let i = 0; i < rows.length; i += 200){
+      const { error } = await this.client.from(table).upsert(rows.slice(i, i+200), { onConflict:"id" });
+      if (error) throw error;
+    }
+  },
+
+  async sync(){
+    if (!this.enabled || !this.client) return;
+    if (this.busy){ this.again = true; return; }
+    if (!navigator.onLine){ this.setStatus("offline"); return; }
+    this.busy = true;
+    this.setStatus("syncing");
+    try{
+      if (Store.state.demo){ // demodata ska inte hamna i molnet
+        Store.snapshot("före första synk");
+        Store.state.horses = []; Store.state.events = []; Store.state.demo = false;
+      }
+      await this.uploadPhotos();
+      const [h, e, s] = await Promise.all([
+        this.client.from("horses").select("*"),
+        this.client.from("events").select("*"),
+        this.client.from("user_settings").select("*").maybeSingle()
+      ]);
+      for (const r of [h, e, s]) if (r.error) throw r.error;
+
+      // Allt nedan (fram till await) körs utan avbrott → inga ändringar förloras
+      const st = Store.state;
+      st.tombstones = st.tombstones || [];
+      const tombs = [...st.tombstones];
+      const tid = { horses:new Set(), events:new Set() };
+      tombs.forEach(t => tid[t.table].add(t.id));
+
+      const mh = this.mergeTable("horses", st.horses, h.data, tid.horses);
+      st.horses = mh.list;
+      const hid = new Set(st.horses.map(x => x.id));
+      const me = this.mergeTable("events", st.events, e.data, tid.events);
+      st.events = me.list.filter(x => hid.has(x.horseId));
+      const evPush = me.push.filter(x => hid.has(x.horseId));
+
+      let pushSettings = false;
+      const sr = s.data;
+      if (sr){
+        if (tsOf(sr.updated_at) > tsOf(st.settingsUpdatedAt)){
+          st.settings = Object.assign({}, DEFAULT_SETTINGS, sr.data);
+          st.settingsUpdatedAt = isoOf(sr.updated_at);
+        } else if (tsOf(st.settingsUpdatedAt) > tsOf(sr.updated_at)) pushSettings = true;
+      } else if (tsOf(st.settingsUpdatedAt) > 0) pushSettings = true;
+
+      Store.persist();
+      render();
+
+      const u = this.user.id;
+      const delRow = (kind, t) => Object.assign(Rows[kind].to(t.row, u), { deleted_at:t.deletedAt, updated_at:t.deletedAt });
+      const rowsH = mh.push.map(x => Rows.horses.to(x, u))
+        .concat(tombs.filter(t => t.table === "horses").map(t => delRow("horses", t)));
+      const rowsE = evPush.map(x => Rows.events.to(x, u))
+        .concat(tombs.filter(t => t.table === "events").map(t => delRow("events", t)));
+
+      await this.upsert("horses", rowsH);
+      await this.upsert("events", rowsE);
+      if (pushSettings){
+        const { error } = await this.client.from("user_settings")
+          .upsert({ user_id:u, data:st.settings, updated_at:st.settingsUpdatedAt });
+        if (error) throw error;
+      }
+
+      const done = new Set(tombs.map(t => t.table+":"+t.id));
+      st.tombstones = st.tombstones.filter(t => !done.has(t.table+":"+t.id));
+      const gone = tombs.filter(t => t.table === "horses" && t.row && t.row.photoPath).map(t => t.row.photoPath);
+      if (gone.length) this.client.storage.from(PHOTO_BUCKET).remove(gone).catch(() => {});
+      Store.persist();
+
+      this.lastSync = new Date().toLocaleTimeString("sv-SE", { hour:"2-digit", minute:"2-digit" });
+      this.setStatus("synced");
+      this.fetchPhotos();
+      this.autoBackup();
+    }catch(err){
+      console.error("Synkfel", err);
+      const msg = (err && err.message) || "Okänt fel";
+      this.setStatus(navigator.onLine ? "error" : "offline", msg);
+    }finally{
+      this.busy = false;
+      if (this.again){ this.again = false; this.sync(); }
+    }
+  }
+};
+
+/* ---------- Molnsynk-UI ---------- */
+function renderCloudBox(){
+  Push.refresh();
+  renderCloudBackups();
+  const box = $("cloudBox");
+  if (!box) return;
+
+  if (!Cloud.configured()){
+    box.innerHTML = `
+      <div class="hint">Anslut till ditt Supabase-projekt. Kör först <b>schema.sql</b> i Supabase → SQL Editor. Klistra sedan in projektets URL och den publika nyckeln (anon / publishable).</div>
+      <label>Supabase URL</label>
+      <input id="cfgUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off">
+      <label>Publik nyckel (anon / publishable)</label>
+      <input id="cfgKey" type="text" placeholder="eyJ… / sb_publishable_…" autocomplete="off">
+      <button class="action-btn" onclick="cloudSaveCfg()">🔌 Anslut</button>`;
+    return;
+  }
+  if (!window.supabase){
+    box.innerHTML = `<div class="cloud-status">⚠️ Kunde inte ladda Supabase-biblioteket</div>
+      <div class="hint">Kontrollera internetanslutningen och ladda om sidan. Appen fungerar lokalt under tiden.</div>`;
+    return;
+  }
+  if (!Cloud.user){
+    box.innerHTML = `
+      <div class="hint">Logga in för att synka hästar och historik mellan dina enheter.</div>
+      <label>E-post</label>
+      <input id="cEmail" type="email" autocomplete="email" placeholder="namn@exempel.se">
+      <label>Lösenord</label>
+      <input id="cPass" type="password" autocomplete="current-password" placeholder="Minst 6 tecken">
+      <div class="btn-row">
+        <button class="action-btn" onclick="cloudLogin()">Logga in</button>
+        <button class="action-btn secondary" onclick="cloudSignup()">Skapa konto</button>
+      </div>
+      ${Cloud.fromCode() ? "" : `<div class="btn-row"><button class="action-btn secondary" onclick="cloudDisconnect()">Byt Supabase-projekt</button></div>`}`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="cloud-status" id="cloudStatus">${esc(Cloud.statusText())}</div>
+    <div class="hint">Inloggad som ${esc(Cloud.user.email || "")}. Ändringar synkas automatiskt.</div>
+    <div class="btn-row">
+      <button class="action-btn" onclick="Cloud.sync()">🔄 Synka nu</button>
+      <button class="action-btn secondary" onclick="Cloud.signOut()">Logga ut</button>
+    </div>`;
+}
+
+async function cloudSaveCfg(){
+  const url = $("cfgUrl").value.trim().replace(/\/+$/,"");
+  const key = $("cfgKey").value.trim();
+  if (!/^https:\/\/.+/.test(url) || key.length < 20){ toast("Kontrollera URL och nyckel"); return; }
+  if (/service_role/i.test(key)){ toast("Använd INTE service_role-nyckeln"); return; }
+  localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({ url, key }));
+  await Cloud.init();
+  toast("Ansluten – logga in");
+}
+function cloudDisconnect(){
+  if (!confirm("Koppla från nuvarande Supabase-projekt? Lokal data påverkas inte.")) return;
+  localStorage.removeItem(CLOUD_CFG_KEY);
+  Cloud.client = null; Cloud.user = null; Cloud.enabled = false;
+  Cloud.setStatus("local");
+  renderCloudBox();
+}
+function cloudCreds(){
+  const email = $("cEmail").value.trim(), password = $("cPass").value;
+  if (!email || password.length < 6){ toast("Ange e-post och lösenord (minst 6 tecken)"); return null; }
+  return { email, password };
+}
+function cloudLogin(){ const c = cloudCreds(); if (c) Cloud.signIn(c.email, c.password); }
+function cloudSignup(){ const c = cloudCreds(); if (c) Cloud.signUp(c.email, c.password); }
+
+async function renderCloudBackups(){
+  const box = $("cloudBackups");
+  if (!box) return;
+  if (!Cloud.enabled){
+    box.innerHTML = `<div class="hint" style="margin-bottom:0">☁️ Logga in under Molnsynk för att spara backuper i Supabase.</div>`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="cloud-status">☁️ Molnbackup</div>
+    <div class="hint">Sparas i ditt Supabase-projekt (tabellen <b>backups</b>). En automatisk backup tas högst en gång per dygn och de 20 senaste behålls.</div>
+    <button class="action-btn" style="margin-top:0" onclick="cloudBackupNow()">☁️ Spara backup i molnet nu</button>
+    <div id="cbList" class="hint" style="margin:12px 0 0">Hämtar…</div>`;
+  try{
+    const rows = await Cloud.listBackups();
+    const el = $("cbList");
+    if (!el) return;
+    el.className = "";
+    el.innerHTML = rows.length ? rows.map(r => `
+      <div class="setting-row">
+        <div>
+          <div class="name">${esc(new Date(r.created_at).toLocaleString("sv-SE", { dateStyle:"short", timeStyle:"short" }))}</div>
+          <div class="desc">${esc(r.label)} · ${r.horses_count} hästar · ${r.events_count} händelser</div>
+        </div>
+        <div style="display:flex;gap:8px;flex:0 0 auto">
+          <button class="chip" onclick="cloudRestore('${r.id}')">Återställ</button>
+          <button class="chip" onclick="cloudBackupDelete('${r.id}')" aria-label="Ta bort backup">🗑️</button>
+        </div>
+      </div>`).join("") : `<div class="hint" style="margin:0">Inga molnbackuper ännu.</div>`;
+  }catch(e){
+    const el = $("cbList");
+    if (el) el.textContent = "⚠️ " + (e.message || "Kunde inte hämta backuper") + " (har du kört schema.sql?)";
+  }
+}
+async function cloudBackupNow(){
+  try{ await Cloud.backupNow("manual"); toast("☁️ Backup sparad i molnet"); renderCloudBackups(); }
+  catch(e){ toast("⚠️ " + (e.message || "Backup misslyckades")); }
+}
+async function cloudRestore(id){
+  if (!confirm("Återställ från den här molnbackupen?\n\nBorttagna hästar och händelser kommer tillbaka. Nyare ändringar du gjort behålls.")) return;
+  try{ const n = await Cloud.restoreBackup(id); render(); toast("↩️ " + n + " poster återställda"); }
+  catch(e){ toast("⚠️ " + (e.message || "Kunde inte återställa")); }
+}
+async function cloudBackupDelete(id){
+  if (!confirm("Ta bort den här backupen från molnet?")) return;
+  try{ await Cloud.deleteBackup(id); renderCloudBackups(); }
+  catch(e){ toast("⚠️ " + (e.message || "Kunde inte ta bort")); }
+}
+
+/* =====================================================
+   PUSHNOTISER – påminnelser om skoning/hovkontroll
+   Kräver https (t.ex. GitHub Pages), inloggning och att
+   edge function "send-reminders" är deployad.
+   iPhone: lägg först appen på hemskärmen
+   (Dela → Lägg till på hemskärmen).
+   ===================================================== */
+function b64ToU8(b64){
+  const pad = "=".repeat((4 - b64.length % 4) % 4);
+  const raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+}
+
+const Push = {
+  reg: null,
+  tried: false,
+
+  supported(){ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; },
+
+  async register(){
+    try{
+      if ("serviceWorker" in navigator) this.reg = await navigator.serviceWorker.register("sw.js");
+    }catch(e){ console.warn("Service worker kunde inte registreras", e); }
+    this.tried = true;
+  },
+
+  async current(){
+    if (!this.supported() || !this.reg) return null;
+    try{
+      const reg = await navigator.serviceWorker.ready;
+      return await reg.pushManager.getSubscription();
+    }catch(e){ return null; }
+  },
+
+  async refresh(){
+    const box = $("pushBox");
+    if (!box) return;
+    const note = (t) => { box.innerHTML = `<div class="hint" style="margin-bottom:0">${t}</div>`; };
+
+    if (!this.tried) return note("Laddar…");
+    if (!this.supported()) return note("Pushnotiser stöds inte här. På iPhone: öppna sidan i Safari, tryck Dela → <b>Lägg till på hemskärmen</b> och öppna appen därifrån.");
+    if (!this.reg) return note("Notiser kräver att sidan körs över https (t.ex. GitHub Pages).");
+    if (!Cloud.user) return note("Logga in under Molnsynk för att aktivera notiser.");
+    if (Notification.permission === "denied") return note("Notiser är blockerade i webbläsaren. Tillåt dem i webbplatsens inställningar och ladda om.");
+
+    const sub = await this.current();
+    if (sub){
+      try{ await this.save(sub); }catch(e){ console.warn("Kunde inte spara notis-enhet", e); }
+      box.innerHTML = `
+        <div class="cloud-status">🔔 Aktiva på den här enheten</div>
+        <div class="hint">Du får en påminnelse på morgonen när skoning eller hovkontroll närmar sig, är idag eller är försenad.</div>
+        <div class="btn-row">
+          <button class="action-btn" onclick="Push.test()">📨 Skicka testnotis</button>
+          <button class="action-btn secondary" onclick="Push.disable()">Stäng av</button>
+        </div>`;
+    } else {
+      box.innerHTML = `
+        <div class="hint">Få en påminnelse på morgonen när det är dags för skoning eller hovkontroll – även när appen är stängd.</div>
+        <button class="action-btn" style="margin-top:0" onclick="Push.enable()">🔔 Aktivera notiser på den här enheten</button>`;
+    }
+  },
+
+  async save(sub){
+    const j = sub.toJSON();
+    const { error } = await Cloud.client.from("push_subscriptions").upsert({
+      user_id: Cloud.user.id,
+      endpoint: j.endpoint,
+      p256dh: j.keys.p256dh,
+      auth: j.keys.auth,
+      user_agent: navigator.userAgent.slice(0, 200)
+    }, { onConflict:"endpoint" });
+    if (error) throw error;
+  },
+
+  async enable(){
+    if (!Cloud.user){ toast("Logga in först"); return; }
+    if (!this.reg){ toast("Kräver https – öppna appen via GitHub Pages"); return; }
+    const perm = await Notification.requestPermission();
+    if (perm !== "granted"){ toast("Notiser nekades"); this.refresh(); return; }
+    try{
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:b64ToU8(VAPID_PUBLIC_KEY) });
+      await this.save(sub);
+      toast("🔔 Notiser aktiverade");
+    }catch(e){
+      console.error(e);
+      toast("⚠️ " + (e.message || "Kunde inte aktivera notiser"));
+    }
+    this.refresh();
+  },
+
+  async disable(quiet){
+    try{
+      const sub = await this.current();
+      if (sub){
+        const ep = sub.endpoint;
+        await sub.unsubscribe();
+        if (Cloud.client && Cloud.user) await Cloud.client.from("push_subscriptions").delete().eq("endpoint", ep);
+      }
+      if (!quiet) toast("Notiser avstängda");
+    }catch(e){ if (!quiet) toast("⚠️ " + (e.message || "Kunde inte stänga av")); }
+    if (!quiet) this.refresh();
+  },
+
+  async test(){
+    try{
+      const { data, error } = await Cloud.client.functions.invoke("send-reminders", { body:{ test:true } });
+      if (error) throw error;
+      toast(data && data.sent ? "📨 Testnotis skickad" : "Ingen enhet registrerad");
+    }catch(e){
+      toast("⚠️ " + (e.message || "Kunde inte skicka testnotis"));
+    }
+  }
+};
+
+/* =====================================================
+   LOGIK – nästa skoning / hovkontroll
+   ===================================================== */
+function intervalDays(horse, kind){
+  const s = Store.state.settings;
+  const weeks = kind === "skoning" ? (horse.shoeWeeks || s.shoeWeeks) : (horse.checkWeeks || s.checkWeeks);
+  return weeks * 7;
+}
+
+function lastEvent(horseId, type){
+  return Store.sortedEvents(horseId).find(e => type === "skoning" ? isShoeing(e.type) : e.type === type) || null;
+}
+
+function nextDue(horse, kind){
+  const last = lastEvent(horse.id, kind);
+  if (!last) return null;
+  const date = addDays(last.date, intervalDays(horse, kind));
+  const days = daysBetween(todayISO(), date);
+  return { date, days, last: last.date };
+}
+
+function horseStatus(horse){
+  const warn = Store.state.settings.warnDays;
+  const dues = ["skoning","hovkontroll"].map(k => nextDue(horse,k)).filter(Boolean);
+  if (!dues.length) return { cls:"none", text:"⚪ Ingen historik ännu" };
+  const min = Math.min(...dues.map(d => d.days));
+  if (min < 0)    return { cls:"late", text:"🔴 Försenad" };
+  if (min <= warn) return { cls:"soon", text:"🟠 Snart dags" };
+  return { cls:"ok", text:"🟢 Status OK" };
+}
+
+function allDueItems(){
+  const items = [];
+  Store.state.horses.forEach(h => {
+    ["skoning","hovkontroll"].forEach(kind => {
+      const d = nextDue(h, kind);
+      if (d) items.push({ horse:h, kind, ...d });
+    });
+  });
+  return items.sort((a,b) => a.days - b.days);
+}
+
+function dueText(days){
+  if (days < 0) return `${Math.abs(days)} d försenad`;
+  if (days === 0) return "Idag";
+  if (days === 1) return "Imorgon";
+  return `om ${days} dagar`;
+}
+
+/* =====================================================
+   RENDER
+   ===================================================== */
+let currentView = "dashboard";
+let historyFilter = "all";
+let histTab = "list";
+let calMonth = { y:new Date().getFullYear(), m:new Date().getMonth() };
+let calSel = todayISO();
+let pendingPhoto;        // undefined = oförändrad, null = ta bort, sträng = ny bild
+let sheetHorseId = null;
+
+function render(){
+  renderDashboard();
+  renderHorses();
+  renderHistory();
+  renderSettings();
+}
+
+function eventItemHTML(e, withDelete){
+  const h = Store.horse(e.horseId);
+  const t = EVENT_TYPES[e.type] || EVENT_TYPES.annat;
+  return `
+    <div class="timeline-item">
+      <div class="timeline-date">${fmtLong(e.date)}</div>
+      <div class="timeline-title">${t.icon} ${esc(t.label)}</div>
+      <div class="timeline-text">${esc(h ? h.name : "Okänd häst")}${e.note ? " – " + esc(e.note) : ""}</div>
+      ${withDelete ? `<button class="timeline-del" title="Ta bort" onclick="deleteEvent('${e.id}')">🗑️</button>` : ""}
+    </div>`;
+}
+
+function renderDashboard(){
+  const st = Store.state;
+  const items = allDueItems();
+  const upcoming = items.filter(i => i.days <= 14).length;
+
+  $("statHorses").textContent = st.horses.length;
+  $("statUpcoming").textContent = upcoming;
+
+  const next = items[0];
+  const nextEl = $("statNext");
+  if (next){
+    nextEl.className = "stat-value";
+    nextEl.textContent = next.days < 0 ? "!" : next.days === 0 ? "Idag" : next.days + "d";
+  } else {
+    nextEl.className = "stat-value";
+    nextEl.textContent = "–";
+  }
+
+  $("statCloud").textContent = Cloud.icon();
+  $("heroSub").textContent = st.settings.stableName
+    ? st.settings.stableName
+    : "Välkommen till Hovjournal";
+
+  // Att göra
+  const todo = items.slice(0,5);
+  $("dashTodo").innerHTML = todo.length
+    ? todo.map(i => {
+        const cls = i.days < 0 ? "late" : i.days <= st.settings.warnDays ? "soon" : "ok";
+        return `
+        <div class="horse-card" onclick="openEventSheet('${i.horse.id}','${i.kind}')">
+          <div class="horse-name" style="font-size:18px;margin-bottom:6px">${esc(i.horse.name)}</div>
+          <div class="status ${cls}" style="margin-bottom:6px">${EVENT_TYPES[i.kind].icon} ${EVENT_TYPES[i.kind].label==="Skodd runtom"?"Skoning":"Hovkontroll"} – ${dueText(i.days)}</div>
+          <div class="info">📅 ${fmtShort(i.date)}</div>
+        </div>`;
+      }).join("")
+    : `<div class="empty">Inga planerade åtgärder.<br>Registrera en skoning eller hovkontroll så räknas nästa datum ut automatiskt.</div>`;
+
+  // Senaste aktivitet
+  const recent = Store.sortedEvents().slice(0,5);
+  $("dashRecent").innerHTML = recent.length
+    ? recent.map(e => eventItemHTML(e,false)).join("")
+    : `<div class="empty">Ingen aktivitet ännu.</div>`;
+}
+
+function avatarHTML(h){
+  return h.photo
+    ? `<div class="avatar" style="background-image:url('${h.photo}')"></div>`
+    : `<div class="avatar">🐴</div>`;
+}
+
+function renderHorses(){
+  const list = Store.state.horses.slice().sort((a,b) => a.name.localeCompare(b.name,"sv"));
+  $("horseList").innerHTML = list.length
+    ? list.map(h => {
+        const s = horseStatus(h);
+        const sk = nextDue(h,"skoning");
+        const hk = nextDue(h,"hovkontroll");
+        return `
+        <div class="horse-card">
+          <div class="horse-head">${avatarHTML(h)}<div class="horse-name">${esc(h.name)}</div></div>
+          <div class="status ${s.cls}">${s.text}</div>
+          <div class="info">📅 Nästa skoning: ${sk ? fmtShort(sk.date) + " (" + dueText(sk.days) + ")" : "–"}</div>
+          <div class="info">🔍 Hovkontroll: ${hk ? fmtShort(hk.date) + " (" + dueText(hk.days) + ")" : "–"}</div>
+          ${h.notes ? `<div class="notes">${esc(h.notes)}</div>` : ""}
+          <div class="row">
+            <button class="action-btn" onclick="openEventSheet('${h.id}')">➕ Registrera</button>
+            <button class="action-btn secondary" onclick="openHorseSheet('${h.id}')">✏️ Redigera</button>
+          </div>
+        </div>`;
+      }).join("")
+    : `<div class="empty">Inga hästar ännu.<br>Lägg till din första häst nedan.</div>`;
+}
+
+function renderHistory(){
+  renderCalendar();
+  const st = Store.state;
+  const chips = [`<button class="chip ${historyFilter==="all"?"active":""}" onclick="setHistoryFilter('all')">Alla</button>`]
+    .concat(st.horses.map(h =>
+      `<button class="chip ${historyFilter===h.id?"active":""}" onclick="setHistoryFilter('${h.id}')">${esc(h.name)}</button>`));
+  $("historyChips").innerHTML = chips.join("");
+
+  const events = Store.sortedEvents(historyFilter === "all" ? null : historyFilter);
+  $("historyList").innerHTML = events.length
+    ? events.map(e => eventItemHTML(e,true)).join("")
+    : `<div class="empty">Ingen historik att visa.</div>`;
+}
+
+function renderSettings(){
+  const s = Store.state.settings;
+  $("setStable").value = s.stableName || "";
+  $("setShoeWeeks").value = s.shoeWeeks;
+  $("setCheckWeeks").value = s.checkWeeks;
+  $("setWarnDays").value = s.warnDays;
+  $("verText").textContent = "v" + APP_VERSION;
+  $("storageInfo").textContent =
+    `Lokalt i webbläsaren · ${Store.state.horses.length} hästar · ${Store.state.events.length} händelser`;
+
+  const snaps = Store.snapshots();
+  $("snapInfo").textContent = snaps.length
+    ? `Senaste säkerhetskopia på enheten: ${snaps[0].label} (${fmtLong(snaps[0].at.slice(0,10))}, ${new Date(snaps[0].at).toLocaleTimeString("sv-SE",{hour:"2-digit",minute:"2-digit"})})`
+    : "Ingen automatisk säkerhetskopia ännu.";
+  $("snapBtn").innerHTML = snaps.length
+    ? `<button class="action-btn secondary" onclick="restoreSnapshot()">↩️ Återställ säkerhetskopia</button>` : "";
+}
+
+/* =====================================================
+   KALENDER – registrerade åtgärder + planerade datum
+   ===================================================== */
+function dayKey(y, m, d){ return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }
+function dueCls(i){ return i.days < 0 ? "late" : i.days <= Store.state.settings.warnDays ? "soon" : "ok"; }
+
+function calData(){
+  const map = {};
+  const get = (iso) => map[iso] || (map[iso] = { events:[], dues:[] });
+  Store.state.events.forEach(e => get(e.date).events.push(e));
+  allDueItems().forEach(i => get(i.date).dues.push(i));
+  return map;
+}
+
+function renderCalendar(){
+  const box = $("calBox");
+  if (!box) return;
+  const { y, m } = calMonth;
+  const map = calData();
+  const lead = (new Date(y, m, 1).getDay() + 6) % 7; // måndag först
+  const dim = new Date(y, m + 1, 0).getDate();
+  const today = todayISO();
+
+  let cells = ["Mån","Tis","Ons","Tor","Fre","Lör","Sön"].map(d => `<div class="cal-dow">${d}</div>`).join("");
+  const total = Math.ceil((lead + dim) / 7) * 7;
+  for (let i = 0; i < total; i++){
+    const dt = new Date(y, m, 1 - lead + i);
+    const iso = dayKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    const info = map[iso];
+    let dots = "";
+    if (info){
+      if (info.events.length) dots += `<span class="cal-dot"></span>`;
+      const set = new Set(info.dues.map(dueCls));
+      ["late","soon","ok"].forEach(c => { if (set.has(c)) dots += `<span class="cal-dot ${c}"></span>`; });
+    }
+    cells += `<button class="cal-day${dt.getMonth() !== m ? " other" : ""}${iso === today ? " today" : ""}${iso === calSel ? " sel" : ""}" onclick="calSelect('${iso}')">${dt.getDate()}<span class="cal-dots">${dots}</span></button>`;
+  }
+
+  const info = map[calSel] || { events:[], dues:[] };
+  const dues = info.dues.map(d => `
+    <div class="timeline-item due ${dueCls(d)}">
+      <div class="timeline-date">⏰ Planerat</div>
+      <div class="timeline-title">${d.kind === "skoning" ? "Skoning" : "Hovkontroll"} – ${esc(d.horse.name)}</div>
+      <div class="timeline-text">${dueText(d.days)}</div>
+    </div>`).join("");
+  const evs = info.events.slice().sort((a,b) => b.createdAt.localeCompare(a.createdAt)).map(e => eventItemHTML(e, true)).join("");
+
+  box.innerHTML = `
+    <div class="cal-head">
+      <h2>${MONTHS[m]} ${y}</h2>
+      <div class="cal-nav">
+        <button onclick="calShift(-1)" aria-label="Föregående månad">◀</button>
+        <button onclick="calToday()">Idag</button>
+        <button onclick="calShift(1)" aria-label="Nästa månad">▶</button>
+      </div>
+    </div>
+    <div class="cal-grid">${cells}</div>
+    <div class="cal-legend">
+      <span><i class="cal-dot"></i> Utfört</span>
+      <span><i class="cal-dot ok"></i> Planerat</span>
+      <span><i class="cal-dot soon"></i> Snart</span>
+      <span><i class="cal-dot late"></i> Försenat</span>
+    </div>
+    <h2 class="section-title">${fmtLong(calSel)}</h2>
+    ${dues}${evs}
+    ${(dues || evs) ? "" : `<div class="empty">Inget planerat eller registrerat den här dagen.</div>`}
+    <button class="action-btn" onclick="openEventSheet(null,'skoning','${calSel}')">➕ Registrera åtgärd ${fmtShort(calSel)}</button>
+    <button class="action-btn secondary" onclick="exportICS()">📤 Exportera planerade datum (.ics)</button>`;
+}
+
+function calSelect(iso){
+  calSel = iso;
+  const d = parseISO(iso);
+  calMonth = { y:d.getFullYear(), m:d.getMonth() };
+  renderCalendar();
+}
+function calShift(n){
+  const d = new Date(calMonth.y, calMonth.m + n, 1);
+  calMonth = { y:d.getFullYear(), m:d.getMonth() };
+  const t = todayISO();
+  calSel = (parseISO(t).getFullYear() === calMonth.y && parseISO(t).getMonth() === calMonth.m)
+    ? t : dayKey(calMonth.y, calMonth.m, 1);
+  renderCalendar();
+}
+function calToday(){ calSelect(todayISO()); }
+
+function setHistTab(tab){
+  histTab = tab;
+  $("histListPane").style.display = tab === "list" ? "" : "none";
+  $("histCalPane").style.display = tab === "cal" ? "" : "none";
+  $("tabList").classList.toggle("active", tab === "list");
+  $("tabCal").classList.toggle("active", tab === "cal");
+  if (tab === "cal") renderCalendar();
+  window.scrollTo({ top:0 });
+}
+function openCalendar(){ showView("history"); setHistTab("cal"); calToday(); }
+
+/* Exporterar nästa skoning/hovkontroll som heldagshändelser (påminnelse dagen innan) */
+function exportICS(){
+  const items = allDueItems();
+  if (!items.length){ toast("Inga planerade datum att exportera"); return; }
+  const ymd = (iso) => iso.replace(/-/g, "");
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const escI = (t) => String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const L = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Hovjournal//SV","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+  items.forEach(i => {
+    const label = i.kind === "skoning" ? "Skoning" : "Hovkontroll";
+    L.push("BEGIN:VEVENT",
+      "UID:due-" + i.horse.id + "-" + i.kind + "@hovjournal",
+      "DTSTAMP:" + stamp,
+      "DTSTART;VALUE=DATE:" + ymd(i.date),
+      "DTEND;VALUE=DATE:" + ymd(addDays(i.date, 1)),
+      "SUMMARY:" + escI("🐴 " + label + " – " + i.horse.name),
+      "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:" + escI(label + " " + i.horse.name),"TRIGGER:-P1D","END:VALARM",
+      "END:VEVENT");
+  });
+  L.push("END:VCALENDAR");
+  const blob = new Blob([L.join("\r\n")], { type:"text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "hovjournal-kalender.ics";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast("📤 Kalenderfil skapad");
+}
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+function showView(name){
+  currentView = name;
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-"+name));
+  document.querySelectorAll(".nav-item[data-view]").forEach(n => n.classList.toggle("active", n.dataset.view === name));
+  window.scrollTo({ top:0 });
+  if (name === "settings") renderCloudBackups();
+  try{ localStorage.setItem("hovjournal_lastview", name); }catch(e){}
+}
+
+document.querySelectorAll(".nav-item[data-view]").forEach(btn => {
+  btn.addEventListener("click", () => showView(btn.dataset.view));
 });
+
+/* "Ny" – snabbval */
+$("navNew").addEventListener("click", () => {
+  openSheet(`
+    <h3>Vad vill du lägga till?</h3>
+    <button class="action-btn" onclick="closeSheet();openHorseSheet()">🐴 Ny häst</button>
+    <button class="action-btn secondary" onclick="closeSheet();openEventSheet()">📝 Ny åtgärd</button>
+    <button class="action-btn secondary" onclick="closeSheet()">Avbryt</button>
+  `);
+});
+
+/* =====================================================
+   SHEETS (formulär)
+   ===================================================== */
+function openSheet(html){
+  $("sheet").innerHTML = html;
+  $("overlay").classList.add("open");
+}
+function closeSheet(){ $("overlay").classList.remove("open"); }
+$("overlay").addEventListener("click", e => { if (e.target.id === "overlay") closeSheet(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+function openHorseSheet(id=null){
+  pendingPhoto = undefined; sheetHorseId = id;
+  const h = id ? Store.horse(id) : null;
+  const s = Store.state.settings;
+  openSheet(`
+    <h3>${h ? "Redigera häst" : "Ny häst"}</h3>
+    <label>Namn</label>
+    <input id="fName" type="text" value="${esc(h ? h.name : "")}" placeholder="t.ex. Bella" autocomplete="off">
+    <label>Bild</label>
+    <div class="photo-edit">
+      <div class="avatar" id="fAvatar">🐴</div>
+      <div class="btns">
+        <button class="action-btn secondary" type="button" onclick="$('fPhoto').click()">📷 Välj / ta bild</button>
+        <button class="action-btn danger" type="button" id="fPhotoDel" onclick="clearHorsePhoto()">Ta bort bild</button>
+      </div>
+    </div>
+    <input type="file" id="fPhoto" accept="image/*" style="display:none" onchange="pickHorsePhoto(this)">
+    <div class="two">
+      <div>
+        <label>Skoning var (veckor)</label>
+        <input id="fShoe" type="number" min="1" max="26" value="${h && h.shoeWeeks ? h.shoeWeeks : ""}" placeholder="${s.shoeWeeks} (standard)">
+      </div>
+      <div>
+        <label>Hovkontroll var (veckor)</label>
+        <input id="fCheck" type="number" min="1" max="26" value="${h && h.checkWeeks ? h.checkWeeks : ""}" placeholder="${s.checkWeeks} (standard)">
+      </div>
+    </div>
+    <label>Anteckningar</label>
+    <textarea id="fNotes" placeholder="Valfritt – t.ex. känsliga hovar, specialskor...">${esc(h ? h.notes : "")}</textarea>
+    <button class="action-btn" onclick="saveHorse('${id || ""}')">💾 Spara</button>
+    ${h ? `<button class="action-btn danger" onclick="deleteHorse('${h.id}')">🗑️ Ta bort häst</button>` : ""}
+    <button class="action-btn secondary" onclick="closeSheet()">Avbryt</button>
+  `);
+  refreshPhotoPreview();
+  setTimeout(() => { if(!h) $("fName").focus(); }, 50);
+}
+
+function refreshPhotoPreview(){
+  const el = $("fAvatar");
+  if (!el) return;
+  const h = sheetHorseId ? Store.horse(sheetHorseId) : null;
+  const src = pendingPhoto !== undefined ? pendingPhoto : (h ? h.photo : null);
+  el.style.backgroundImage = src ? "url('" + src + "')" : "none";
+  el.textContent = src ? "" : "🐴";
+  const has = src || (pendingPhoto === undefined && h && h.photoPath);
+  const d = $("fPhotoDel");
+  if (d) d.style.display = has ? "" : "none";
+}
+async function pickHorsePhoto(inp){
+  const f = inp.files && inp.files[0];
+  inp.value = "";
+  if (!f) return;
+  try{ pendingPhoto = await resizeImage(f); refreshPhotoPreview(); }
+  catch(e){ toast("⚠️ Kunde inte läsa bilden"); }
+}
+function clearHorsePhoto(){ pendingPhoto = null; refreshPhotoPreview(); }
+
+function saveHorse(id){
+  const name = $("fName").value.trim();
+  if (!name){ toast("Ange ett namn"); $("fName").focus(); return; }
+  const data = {
+    name,
+    shoeWeeks: parseInt($("fShoe").value) || null,
+    checkWeeks: parseInt($("fCheck").value) || null,
+    notes: $("fNotes").value.trim()
+  };
+  const cur = id ? Store.horse(id) : null;
+  if (pendingPhoto !== undefined){
+    if (pendingPhoto === null){
+      data.photo = null; data.photoPending = false;
+      if (cur && cur.photoPath){ data.photoOldPath = cur.photoPath; data.photoPath = null; }
+    } else {
+      data.photo = pendingPhoto; data.photoPending = true;
+    }
+  }
+  if (id){ Store.updateHorse(id, data); toast("Häst uppdaterad"); }
+  else { Store.addHorse(data); toast("🐴 " + name + " tillagd"); }
+  closeSheet();
+  render();
+}
+
+function deleteHorse(id){
+  const h = Store.horse(id);
+  if (!h) return;
+  if (!confirm(`Ta bort ${h.name} och all dess historik?`)) return;
+  Store.deleteHorse(id);
+  if (historyFilter === id) historyFilter = "all";
+  closeSheet();
+  render();
+  toast("Häst borttagen");
+}
+
+function openEventSheet(horseId=null, type="skoning", date=null){
+  const horses = Store.state.horses;
+  if (!horses.length){
+    toast("Lägg till en häst först");
+    openHorseSheet();
+    return;
+  }
+  const selected = horseId || (historyFilter !== "all" ? historyFilter : horses[0].id);
+  openSheet(`
+    <h3>Registrera åtgärd</h3>
+    <label>Häst</label>
+    <select id="eHorse">
+      ${horses.map(h => `<option value="${h.id}" ${h.id===selected?"selected":""}>${esc(h.name)}</option>`).join("")}
+    </select>
+    <label>Typ</label>
+    <select id="eType">
+      ${Object.entries(EVENT_TYPES).map(([k,v]) => `<option value="${k}" ${k===type?"selected":""}>${v.icon} ${v.label}</option>`).join("")}
+    </select>
+    <label>Datum</label>
+    <input id="eDate" type="date" value="${date || todayISO()}">
+    <label>Anteckning</label>
+    <textarea id="eNote" placeholder="Valfritt"></textarea>
+    <button class="action-btn" onclick="saveEvent()">💾 Spara</button>
+    <button class="action-btn secondary" onclick="closeSheet()">Avbryt</button>
+  `);
+}
+
+function saveEvent(){
+  const date = $("eDate").value;
+  if (!date){ toast("Välj datum"); return; }
+  Store.addEvent({
+    horseId: $("eHorse").value,
+    type: $("eType").value,
+    date,
+    note: $("eNote").value.trim()
+  });
+  closeSheet();
+  render();
+  toast("✅ Åtgärd sparad");
+}
+
+function deleteEvent(id){
+  if (!confirm("Ta bort den här händelsen?")) return;
+  Store.deleteEvent(id);
+  render();
+  toast("Händelse borttagen");
+}
+
+function setHistoryFilter(f){
+  historyFilter = f;
+  renderHistory();
+}
+
+/* =====================================================
+   INSTÄLLNINGAR
+   ===================================================== */
+function bindSetting(id, key, parse){
+  $(id).addEventListener("change", () => {
+    let v = parse($(id).value);
+    if (v === null) { renderSettings(); return; }
+    Store.setSetting(key, v);
+    render();
+    toast("Sparat");
+  });
+}
+bindSetting("setStable","stableName", v => v.trim());
+bindSetting("setShoeWeeks","shoeWeeks", v => { v = parseInt(v); return v>=1 && v<=26 ? v : null; });
+bindSetting("setCheckWeeks","checkWeeks", v => { v = parseInt(v); return v>=1 && v<=26 ? v : null; });
+bindSetting("setWarnDays","warnDays", v => { v = parseInt(v); return v>=1 && v<=30 ? v : null; });
+
+function resetAll(){
+  const cloudNote = Cloud.enabled ? "\n\nDin molndata påverkas inte och hämtas tillbaka vid nästa synk." : "";
+  if (!confirm("Detta tar bort ALLA hästar och all historik på den här enheten. Fortsätta?" + cloudNote)) return;
+  if (!confirm("Är du helt säker?")) return;
+  Store.snapshot("före rensning");
+  Store.reset();
+  historyFilter = "all";
+  render();
+  showView("dashboard");
+  toast("All data rensad");
+}
+
+/* =====================================================
+   BACKUP – export, import, återställning
+   ===================================================== */
+function exportBackup(){
+  const s = Store.state;
+  const payload = {
+    app: "hovjournal", version: APP_VERSION, exportedAt: new Date().toISOString(),
+    settings: s.settings, horses: s.horses, events: s.events
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "hovjournal-backup-" + todayISO() + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast("💾 Backup exporterad");
+}
+
+$("importFile").addEventListener("change", async (ev) => {
+  const file = ev.target.files[0];
+  ev.target.value = "";
+  if (!file) return;
+  try{
+    const data = JSON.parse(await file.text());
+    if (!data || data.app !== "hovjournal" || !Array.isArray(data.horses)) throw new Error("Fel filformat");
+    if (!confirm(`Importera ${data.horses.length} hästar och ${(data.events||[]).length} händelser?\nDe slås ihop med nuvarande data (nyaste ändring vinner).`)) return;
+    Store.snapshot("före import");
+    const n = Store.mergeData(data);
+    render();
+    toast(`✅ ${n} poster importerade`);
+  }catch(e){
+    toast("⚠️ Kunde inte läsa filen");
+    console.error(e);
+  }
+});
+
+function restoreSnapshot(){
+  const snaps = Store.snapshots();
+  if (!snaps.length){ toast("Ingen säkerhetskopia"); return; }
+  if (!confirm("Återställ data från senaste säkerhetskopian? Den slås ihop med nuvarande data.")) return;
+  const n = Store.mergeData(snaps[0].data);
+  render();
+  toast(`↩️ ${n} poster återställda`);
+}
+
+/* ---------- Toast ---------- */
+let toastTimer;
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* =====================================================
+   START
+   ===================================================== */
+Store.load();
+render();
+renderCloudBox();
+Cloud.init();
+Push.register().then(() => Push.refresh());
+try{
+  const last = localStorage.getItem("hovjournal_lastview");
+  if (last && document.getElementById("view-"+last)) showView(last);
+}catch(e){}
 </script>
 
-</main>
 </body>
 </html>
