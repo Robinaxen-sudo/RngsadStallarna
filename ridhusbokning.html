@@ -264,13 +264,36 @@ async function hamtaBokningar() {
   const antalBokningar =
   data.filter(b => b.tid === tid).length;
 
+   const nu = new Date();
+
+const valtDatumObj = new Date(bookingDate.value);
+
+const sammaDag =
+    valtDatumObj.toDateString() === nu.toDateString();
+
+const slutTimme =
+    parseInt(tid.split(' - ')[1].split(':')[0]);
+
+   
   slot.classList.remove('booked');
 
   slot.style.background = '';
   slot.style.borderColor = '';
   slot.style.color = '';
 
-  if(antalBokningar >= 6){
+   if(sammaDag && nu.getHours() >= slutTimme){
+
+    slot.innerHTML =
+    `${tid}<br><span style="font-size:12px;color:#aaa;">Passerat</span>`;
+
+    slot.style.background = '#2b2b2b';
+    slot.style.borderColor = '#555';
+    slot.style.color = '#888';
+
+    slot.classList.add('booked');
+
+}
+else if(antalBokningar >= 6){
 
    slot.innerHTML =
    `${tid}<br>⛔ Fullbokat`;
