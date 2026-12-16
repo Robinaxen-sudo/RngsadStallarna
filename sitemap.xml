@@ -1,78 +1,144 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
-    <loc>https://ringstadstallarna.se/</loc>
+    <loc>https://ringstadstallarna.se/\</loc>
+    <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/Galleri.html</loc>
+    <loc>https://ringstadstallarna.se/Kunskapsbank.html\</loc>
+    <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/Kunskapsbank.html</loc>
+    <loc>https://ringstadstallarna.se/Galleri.html\</loc>
+    <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/ridhusbokning.html</loc>
+    <loc>https://ringstadstallarna.se/ridhusbokning.html\</loc>
+    <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/Tack.html</loc>
-  </url>
-
-  <!-- Kunskapsbank -->
-
-  <url>
-    <loc>https://ringstadstallarna.se/inackordering.html</loc>
+    <loc>https://ringstadstallarna.se/Forsta-hasten.html\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/naturnara-hasthallning.html</loc>
+    <loc>https://ringstadstallarna.se/Kostnad-hast.html\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/mer-av-traningen.html</loc>
+    <loc>https://ringstadstallarna.se/Stallplats.html\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/ridhuset-med-andra-ekipage.html</loc>
+    <loc>https://ringstadstallarna.se/Veterinarbesiktning.html\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/vanliga-fragor-stallplats.html</loc>
+    <loc>https://ringstadstallarna.se/Box-eller-losdrift.html\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/hastvalfard-i-fokus.html</loc>
+    <loc>https://ringstadstallarna.se/Hasthage.html\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/stallplats-norrkoping.html</loc>
+    <loc>https://ringstadstallarna.se/Misstag-ny-hastagare.html\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/vad-kostar-det-att-ha-hast.html</loc>
+    <loc>https://ringstadstallarna.se/Checklista-kopa-hast.html\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/checklista-flytt-haststall.html</loc>
+    <loc>https://ringstadstallarna.se/Utrustning-ny-hastagare.html\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/forsta-hasten.html</loc>
+    <loc>https://ringstadstallarna.se/Forsakra-hast.html\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/utrustning-ny-hastagare.html</loc>
+    <loc>https://ringstadstallarna.se/Foder-for-hast.html\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/fordelar-med-mindre-privatstall.html</loc>
+    <loc>https://ringstadstallarna.se/Vanliga-sjukdomar-hos-hast.html\</loc>
   </url>
 
   <url>
-    <loc>https://ringstadstallarna.se/hur-ser-en-bra-hasthage-ut.html</loc>
+    <loc>https://ringstadstallarna.se/Vinterhast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Sommarhast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Hovvard-for-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Hur-mycket-motion-behover-en-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Hur-lange-lever-en-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Hur-ofta-ska-man-rida-en-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Vad-ar-kolik-hos-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Fang-hos-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Vad-ar-EMS-hos-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/PPID-hos-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Vad-ar-spatt-hos-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Mugg-hos-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Regnskallor-hos-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Sommareksem-hos-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Magsar-hos-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Mask-hos-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Los-avforing-hos-hast.html\</loc>
+  </url>
+
+  <url>
+    <loc>https://ringstadstallarna.se/Halta-hos-hast.html\</loc>
   </url>
 
 </urlset>
