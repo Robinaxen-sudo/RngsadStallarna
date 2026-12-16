@@ -7,310 +7,342 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kunskapsbank | RingstadStallarna</title>
 <style>
-  
 body{margin:0;background:#0b0b0b;color:#fff;font-family:Arial,sans-serif}
-.container{max-width:1100px;margin:auto;padding:40px 20px}
-h1{text-align:center;color:#D4AF37;font-size:3rem}
-p{text-align:center;color:#cfcfcf}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;margin-top:40px}
-.card{
-background:#151515;
-border:1px solid rgba(212,175,55,.2);
-padding:25px;
-border-radius:20px;
-text-decoration:none;
-color:white;
-transition:0.3s;
-}
-  .card:visited{
-color:white;
-}
+.container{max-width:1000px;margin:auto;padding:40px 20px}
+h1{text-align:center;color:#D4AF37;font-size:3rem;margin-bottom:10px}
+.intro{text-align:center;color:#cfcfcf;margin-top:0}
+[hidden]{display:none !important}
 
-.card:hover{
-transform:translateY(-3px);
-border-color:#D4AF37;
-}
-.card h2{color:#D4AF37;margin-top:0}
-.card p{
-text-align:left;
-color:#cfcfcf;
-}
-.back{display:block;text-align:center;margin-top:40px;color:#D4AF37;text-decoration:none;font-weight:bold}
+/* Sök */
 #searchInput{
 width:100%;
 max-width:500px;
 display:block;
-margin:30px auto;
+margin:30px auto 35px;
 padding:15px;
 border-radius:10px;
 border:none;
 font-size:16px;
+box-sizing:border-box;
 }
 
+/* ===== D: "Jag vill..." ===== */
+.wish-title{
+text-align:center;
+color:#cfcfcf;
+font-size:1.05rem;
+margin:0 0 15px;
+}
+.wish{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:12px;
+}
+.wish-btn{
+background:#151515;
+color:#fff;
+border:1px solid rgba(212,175,55,.25);
+border-radius:16px;
+padding:18px 12px;
+font-size:15px;
+cursor:pointer;
+transition:0.2s;
+text-align:center;
+line-height:1.35;
+}
+.wish-btn .ico{display:block;font-size:26px;margin-bottom:8px}
+.wish-btn:hover{border-color:#D4AF37;transform:translateY(-2px)}
+.wish-btn.active{
+background:#D4AF37;
+color:#0b0b0b;
+border-color:#D4AF37;
+font-weight:bold;
+}
+#resetBtn{
+display:block;
+margin:18px auto 0;
+background:none;
+border:none;
+color:#D4AF37;
+font-size:15px;
+cursor:pointer;
+text-decoration:underline;
+}
+
+/* ===== C: Utvalda artiklar ===== */
+.featured{margin-top:50px}
+.section-label{
+color:#8a8a8a;
+text-transform:uppercase;
+letter-spacing:1px;
+font-size:12px;
+margin:0 0 15px;
+}
+.featured-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+}
+.feat{
+display:block;
+background:linear-gradient(160deg,#1b1b1b,#111);
+border:1px solid rgba(212,175,55,.3);
+border-radius:20px;
+padding:28px 24px;
+text-decoration:none;
+color:#fff;
+transition:0.3s;
+}
+.feat:visited{color:#fff}
+.feat:hover{transform:translateY(-3px);border-color:#D4AF37}
+.feat .ico{font-size:30px;display:block;margin-bottom:12px}
+.feat h3{color:#D4AF37;margin:0 0 8px;font-size:1.25rem}
+.feat p{color:#cfcfcf;margin:0;font-size:.95rem;line-height:1.5}
+.feat .more{display:inline-block;margin-top:14px;color:#D4AF37;font-size:14px;font-weight:bold}
+
+/* ===== Kategorier med enkla länkar ===== */
+.cat{margin-top:50px}
+.cat h2{
+color:#D4AF37;
+font-size:1.5rem;
+margin:0 0 5px;
+padding-bottom:12px;
+border-bottom:1px solid rgba(212,175,55,.25);
+}
+.cat h2 small{color:#8a8a8a;font-size:.85rem;font-weight:normal;margin-left:8px}
+.cat ul{
+list-style:none;
+margin:0;
+padding:0;
+column-count:2;
+column-gap:40px;
+}
+.cat li{break-inside:avoid;border-bottom:1px solid rgba(255,255,255,.07)}
+.cat li a{
+display:block;
+padding:12px 4px;
+color:#e8e8e8;
+text-decoration:none;
+transition:0.2s;
+}
+.cat li a:visited{color:#e8e8e8}
+.cat li a::after{content:" →";color:#D4AF37;opacity:0;transition:0.2s}
+.cat li a:hover{color:#D4AF37;padding-left:10px}
+.cat li a:hover::after{opacity:1}
+
+#noResults{display:none;text-align:center;color:#cfcfcf;margin-top:50px}
+
+.back{display:block;text-align:center;margin-top:50px;color:#D4AF37;text-decoration:none;font-weight:bold}
+
+@media(max-width:700px){
+h1{font-size:2rem}
+.cat ul{column-count:1}
+.wish{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
 <div class="container">
+
 <h1>Kunskapsbank, Tips & Artiklar</h1>
-<p>Guides, tips och artiklar för hästägare, ryttare och dig som funderar på stallplats.</p>
+<p class="intro">Guides, tips och artiklar för hästägare, ryttare och dig som funderar på stallplats.</p>
+
 <input type="text" id="searchInput" placeholder="Sök artikel, tips & guider...">
-<!-- ===== ARTIKELKORT ===== -->
-  <div class="grid">
-<a href="inackordering.html" class="card">
-<h2>🏡 Vad ska man tänka på vid inackordering?</h2>
-<p>En guide för dig som söker stallplats och vill hitta rätt miljö för både häst och ryttare.</p>
-</a>
 
-<a href="naturnara-hasthallning.html" class="card">
-<h2>🌿 Fördelar med naturnära hästhållning</h2>
-<p>Hur miljö, hagar och dagliga rutiner påverkar hästens välmående.</p>
-</a>
+<!-- ===== D: JAG VILL... ===== -->
+<p class="wish-title">Vad vill du ha hjälp med?</p>
+<div class="wish" id="wish">
+  <button class="wish-btn" data-cat="kopa"><span class="ico">🐴</span>Jag ska köpa häst</button>
+  <button class="wish-btn" data-cat="stall"><span class="ico">🏡</span>Jag söker stallplats</button>
+  <button class="wish-btn" data-cat="kostnad"><span class="ico">💰</span>Jag vill veta vad det kostar</button>
+  <button class="wish-btn" data-cat="halsa"><span class="ico">🩺</span>Min häst mår dåligt</button>
+  <button class="wish-btn" data-cat="skotsel"><span class="ico">🌾</span>Jag vill sköta min häst bättre</button>
+</div>
+<button id="resetBtn" hidden>← Visa alla artiklar</button>
 
-<a href="mer-av-traningen.html" class="card">
-<h2>🏇 Så får du ut mer av träningen</h2>
-<p>Tips för planering, variation och långsiktig utveckling.</p>
-</a>
-
-<a href="ridhuset-med-andra-ekipage.html" class="card">
-<h2>🏟️ Ridhuset tillsammans med andra ekipage</h2>
-<p>Regler, säkerhet och hänsyn för en trygg träningsmiljö.</p>
-</a>
-
-<a href="vanliga-fragor-stallplats.html" class="card">
-<h2>❓ Vanliga frågor om stallplats</h2>
-<p>Svar på frågor som ofta dyker upp inför en inflyttning.</p>
-</a>
-  
-<a href="hastvalfard-i-fokus.html" class="card">
-<h2>❤️ Hästvälfärd i fokus</h2>
-<p>Hur rätt rutiner kan skapa trygghet och utveckling för hästen.</p>
-</a>
-
-   <a href="stallplats-norrkoping.html" class="card">
-<h2>📍 Stallplats i Norrköping – så väljer du rätt stall</h2>
-<p>En guide för dig som söker stallplats i Norrköping och vill hitta rätt miljö för både häst och ryttare.</p>
-</a>
-
-<a href="vad-kostar-det-att-ha-hast.html" class="card">
-<h2>💰 Vad kostar det att ha häst? Komplett guide</h2>
-<p>Se vanliga månadskostnader för stallplats, foder, försäkring, hovslagare och veterinärvård innan du skaffar häst.</p>
-</a>
-
-    <a href="checklista-flytt-haststall.html" class="card">
-<h2>📋 Checklista inför flytt till nytt häststall</h2>
-<p>En praktisk guide för dig som ska flytta hästen till ett nytt stall och vill skapa bästa möjliga start i den nya miljön.</p>
-</a>
-
-    <a href="forsta-hasten.html" class="card">
-<h2>🐴 Första hästen – vad behöver man tänka på?</h2>
-<p>En guide för dig som funderar på att köpa din första häst och vill undvika vanliga misstag.</p>
-</a>
-
-    <a href="utrustning-ny-hastagare.html" class="card">
-<h2>🎒 Utrustning du behöver som ny hästägare</h2>
-<p>En guide till den viktigaste utrustningen för både häst och ryttare när du skaffar din första häst.</p>
-</a>
-    
-<a href="fordelar-med-mindre-privatstall.html" class="card">
-<h2>🏡 Fördelar med mindre privatstall</h2>
-<p>Varför många hästägare väljer mindre stall med lugn miljö, personlig kontakt och stark gemenskap.</p>
-</a>
-
-    <a href="hur-ser-en-bra-hasthage-ut.html" class="card">
-<h2>🌱 Hur ser en bra hästhage ut?</h2>
-<p>Det här bör du titta efter när du bedömer hagar, underlag, stängsel och hästens utemiljö.</p>
-</a>
-
-    <a href="stallplats-nara-norrkoping.html" class="card">
-<h2>💰 Stallplats nära Norrköping – vad ska man tänka på?</h2>
-<p>En guide för dig som söker stallplats i eller nära Norrköping och vill hitta rätt miljö för både häst och ryttare.</p>
-</a>
-
-    <a href="vad-kostar-en-stallplats-i-sverige.html" class="card">
-<h2>🛡️ Vad kostar en stallplats i Sverige?</h2>
-<p>En guide till vanliga priser för stallplatser, vad som påverkar kostnaden och vad som brukar ingå.</p>
-</a>
-
-    <a href="vad-kostar-det-att-forsakra-en-hast.html" class="card">
-<h2>🛡️ Vad kostar det att försäkra en häst?</h2>
-<p>Se vad en hästförsäkring vanligtvis kostar och vilka faktorer som påverkar priset.</p>
-</a>
-
-    <a href="vad-kostar-hovslagare-for-hast.html" class="card">
-<h2>🧲 Vad kostar hovslagare för häst?</h2>
-<p>En guide till kostnader för verkning, skoning och annan hovvård för hästar i Sverige.</p>
-</a>
-
-    <a href="Forsta-hasten.html" class="card">
-<h2>🐴 Första hästen – vad behöver man tänka på?</h2>
-<p>Att köpa sin första häst är en stor dröm för många ryttare. Läs vår guide om kostnader, stallplats, veterinärbesiktning och viktiga saker att tänka på innan du blir hästägare.</p>
-</a>
-
-    <a href="Kostnad-hast.html" class="card">
-<h2>💰 Vad kostar det att ha häst?</h2>
-<p>Få koll på kostnader för stallplats, foder, försäkring, hovslagare, veterinärvård och utrustning. En viktig guide för både nya och blivande hästägare.</p>
-</a>
-
-  <a href="Stallplats.html" class="card">
-<h2>🏡 Hur väljer man rätt stallplats?</h2>
-<p>En guide för dig som söker stallplats. Lär dig vad du bör tänka på kring hagar, rutiner, ridhus, gemenskap och hästens välmående.</p>
-</a>
-
-  <a href="Veterinarbesiktning.html" class="card">
-<h2>🩺 Veterinärbesiktning vid hästköp</h2>
-<p>Lär dig vad en veterinärbesiktning innebär, varför den är viktig och vad som kontrolleras innan du köper häst.</p>
-</a>
-
-  <a href="Box-eller-losdrift.html" class="card">
-<h2>🐎 Box eller lösdrift – vad passar din häst?</h2>
-<p>Lär dig skillnaderna mellan box och lösdrift samt vilka för- och nackdelar som finns för olika typer av hästar och hästhållning.</p>
-</a>
-
-  <a href="Hasthage.html" class="card">
-<h2>🌿 Hur stor ska en hästhage vara?</h2>
-<p>Lär dig vad som kännetecknar en bra hästhage och vilka faktorer som påverkar hästens trivsel, säkerhet och välmående.</p>
-</a>
-
-    <a href="Misstag-ny-hastagare.html" class="card">
-<h2>⚠️ Vanliga misstag som ny hästägare</h2>
-<p>Undvik de vanligaste misstagen nya hästägare gör när det gäller hästköp, ekonomi, stallplats och hästens dagliga skötsel.</p>
-</a>
-
-    <a href="Checklista-kopa-hast.html" class="card">
-<h2>✅ Checklista innan du köper häst</h2>
-<p>En komplett checklista för dig som funderar på att köpa häst. Undvik vanliga misstag och få koll på allt du bör tänka på före köpet.</p>
-</a>
-
-    <a href="Utrustning-ny-hastagare.html" class="card">
-<h2>🎒 Utrustning du behöver som ny hästägare</h2>
-<p>En komplett guide till den viktigaste utrustningen för häst och ryttare när du köper din första häst.</p>
-</a>
-
-<a href="Forsakra-hast.html" class="card">
-<h2>🛡️ Försäkra häst – vilken försäkring behöver du?</h2>
-<p>En guide till hästförsäkringar, självrisker, veterinärvård och vad du bör tänka på innan du väljer försäkringsbolag.</p>
-</a>
-
-    <a href="Foder-for-hast.html" class="card">
-<h2>🌾 Foder för häst – det här behöver du veta</h2>
-<p>Lär dig grunderna kring grovfoder, kraftfoder, tillskott och hur du skapar en sund foderstat för din häst.</p>
-</a>
-
-<a href="Vanliga-sjukdomar-hos-hast.html" class="card">
-<h2>🏥 Vanliga sjukdomar hos häst</h2>
-<p>En guide till vanliga hälsoproblem hos hästar, symptom att vara uppmärksam på och när veterinär bör kontaktas.</p>
-</a>
-
-    <a href="Vinterhast.html" class="card">
-<h2>❄️ Så tar du hand om hästen under vintern</h2>
-<p>Lär dig hur du hjälper hästen att må bra under kalla vintermånader med rätt foder, motion, vatten och skötsel.</p>
-</a>
-
-    <a href="Sommarhast.html" class="card">
-<h2>☀️ Så tar du hand om hästen under sommaren</h2>
-<p>Lär dig hur du hjälper hästen genom varma dagar, bete, insekter och andra utmaningar som sommaren kan innebära.</p>
-</a>
-
-    <a href="Hovvard-for-hast.html" class="card">
-<h2>🐎 Hovvård för häst – grunden till en frisk häst</h2>
-<p>Lär dig varför hovvård är så viktigt, hur ofta hovslagaren bör komma och vilka tecken du ska vara uppmärksam på.</p>
-</a>
-
-    <a href="Hur-mycket-motion-behover-en-hast.html" class="card">
-<h2>🏃 Hur mycket motion behöver en häst?</h2>
-<p>Lär dig hur mycket motion en häst behöver för att må bra och vilka faktorer som påverkar behovet av träning och rörelse.</p>
-</a>
-
-    <a href="Hur-lange-lever-en-hast.html" class="card">
-<h2>🐴 Hur länge lever en häst?</h2>
-<p>Lär dig hur länge hästar vanligtvis lever och vilka faktorer som påverkar hästens livslängd och välmående.</p>
-</a>
-
-<a href="Hur-ofta-ska-man-rida-en-hast.html" class="card">
-<h2>🏇 Hur ofta ska man rida en häst?</h2>
-<p>Lär dig hur ofta en häst bör ridas och hur träning, vila och återhämtning kan balanseras för bästa resultat.</p>
-</a>
-
-    <a href="Vad-ar-kolik-hos-hast.html" class="card">
-<h2>🚨 Vad är kolik hos häst?</h2>
-<p>Lär dig känna igen symptom på kolik hos häst, vad som kan orsaka tillståndet och när veterinär bör kontaktas.</p>
-</a>
-
-    <a href="Fang-hos-hast.html" class="card">
-<h2>⚠️ Fång hos häst – symptom, orsaker och förebyggande åtgärder</h2>
-<p>Lär dig känna igen tecken på fång hos häst och hur du kan minska risken för denna allvarliga sjukdom.</p>
-</a>
-
-    <a href="Vad-ar-EMS-hos-hast.html" class="card">
-<h2>🩺 Vad är EMS hos häst?</h2>
-<p>Lär dig vad Equine Metabolic Syndrome (EMS) är, vilka symptom som finns och varför tillståndet ökar risken för fång.</p>
-</a>
-
-    <a href="PPID-hos-hast.html" class="card">
-<h2>🩺 PPID hos häst (Cushings sjukdom)</h2>
-<p>Lär dig känna igen symptom på PPID hos häst, hur sjukdomen diagnosticeras och hur många hästar kan leva ett bra liv med rätt behandling.</p>
-</a>
-
-    <a href="Vad-ar-spatt-hos-hast.html" class="card">
-<h2>🐎 Vad är spatt hos häst?</h2>
-<p>Lär dig känna igen symptom på spatt, hur sjukdomen påverkar hästen och vilka behandlingsmöjligheter som finns.</p>
-</a>
-
-    <a href="Mugg-hos-hast.html" class="card">
-<h2>🩹 Mugg hos häst – symptom och behandling</h2>
-<p>Lär dig känna igen mugg hos häst, vad som orsakar hudproblemen och hur du kan behandla och förebygga besvären.</p>
-</a>
-
-    <a href="Regnskallor-hos-hast.html" class="card">
-<h2>🌧️ Regnskållor hos häst – symptom och behandling</h2>
-<p>Lär dig känna igen regnskållor hos häst, vad som orsakar hudproblemen och hur du kan hjälpa hästen att återhämta sig.</p>
-</a>
-
-    <a href="Sommareksem-hos-hast.html" class="card">
-<h2>☀️ Sommareksem hos häst – symptom och behandling</h2>
-<p>Lär dig känna igen sommareksem hos häst och hur du kan lindra klådan och förebygga besvär under sommaren.</p>
-</a>
-
-    <a href="Magsar-hos-hast.html" class="card">
-<h2>🐴 Magsår hos häst – symptom och behandling</h2>
-<p>Lär dig känna igen tecken på magsår hos häst och hur utfodring, träning och miljö kan påverka risken.</p>
-</a>
-
-    <a href="Mask-hos-hast.html" class="card">
-<h2>🦠 Mask hos häst – symptom och avmaskning</h2>
-<p>Lär dig hur du upptäcker mask hos häst, varför träckprov är viktigt och hur du minskar smittspridningen i hagen.</p>
-</a>
-
-    <a href="Los-avforing-hos-hast.html" class="card">
-<h2>💩 Lös avföring hos häst – orsaker och behandling</h2>
-<p>Lär dig varför hästar får lös avföring, vanliga orsaker och när det kan vara dags att kontakta veterinär.</p>
-</a>
-
-    <a href="Halta-hos-hast.html" class="card">
-<h2>🐴 Hälta hos häst – orsaker och symptom</h2>
-<p>Lär dig känna igen tecken på hälta hos häst och när veterinär bör kontaktas för undersökning.</p>
-</a>
-
+<!-- ===== C: UTVALDA ===== -->
+<div class="featured" id="featured">
+  <p class="section-label">Börja här</p>
+  <div class="featured-grid">
+    <a href="forsta-hasten.html" class="feat">
+      <span class="ico">🐴</span>
+      <h3>Första hästen</h3>
+      <p>Vad du behöver tänka på innan du köper din första häst och hur du undviker vanliga misstag.</p>
+      <span class="more">Läs guiden →</span>
+    </a>
+    <a href="vad-kostar-det-att-ha-hast.html" class="feat">
+      <span class="ico">💰</span>
+      <h3>Vad kostar det att ha häst?</h3>
+      <p>Vanliga månadskostnader för stallplats, foder, försäkring, hovslagare och veterinärvård.</p>
+      <span class="more">Läs guiden →</span>
+    </a>
+    <a href="Stallplats.html" class="feat">
+      <span class="ico">🏡</span>
+      <h3>Hur väljer man rätt stallplats?</h3>
+      <p>Det här bör du titta på kring hagar, rutiner, ridhus, gemenskap och hästens välmående.</p>
+      <span class="more">Läs guiden →</span>
+    </a>
   </div>
+</div>
 
-    <!-- ===== ARTIKELKORT, slut ===== -->
+<!-- ===== KATEGORIER ===== -->
+<div id="cats">
+
+<!-- ---------- KÖPA HÄST ---------- -->
+<section class="cat" data-cat="kopa">
+<h2>🐴 Köpa häst <small></small></h2>
+<ul>
+<li><a href="forsta-hasten.html" data-desc="En guide för dig som funderar på att köpa din första häst och vill undvika vanliga misstag.">Första hästen – vad behöver man tänka på?</a></li>
+<!-- DUBBLETT (samma rubrik): <li><a href="Forsta-hasten.html">Första hästen – vad behöver man tänka på?</a></li> -->
+<li><a href="Checklista-kopa-hast.html" data-desc="En komplett checklista för dig som funderar på att köpa häst.">Checklista innan du köper häst</a></li>
+<li><a href="Veterinarbesiktning.html" data-desc="Vad en veterinärbesiktning innebär, varför den är viktig och vad som kontrolleras innan du köper häst.">Veterinärbesiktning vid hästköp</a></li>
+<li><a href="Misstag-ny-hastagare.html" data-desc="Undvik de vanligaste misstagen nya hästägare gör när det gäller hästköp, ekonomi, stallplats och daglig skötsel.">Vanliga misstag som ny hästägare</a></li>
+<li><a href="utrustning-ny-hastagare.html" data-desc="Den viktigaste utrustningen för både häst och ryttare när du skaffar din första häst.">Utrustning du behöver som ny hästägare</a></li>
+<!-- DUBBLETT (samma rubrik): <li><a href="Utrustning-ny-hastagare.html">Utrustning du behöver som ny hästägare</a></li> -->
+</ul>
+</section>
+
+<!-- ---------- STALL & STALLPLATS ---------- -->
+<section class="cat" data-cat="stall">
+<h2>🏡 Stall & stallplats <small></small></h2>
+<ul>
+<li><a href="inackordering.html" data-desc="Guide för dig som söker stallplats och vill hitta rätt miljö för både häst och ryttare.">Vad ska man tänka på vid inackordering?</a></li>
+<li><a href="Stallplats.html" data-desc="Hagar, rutiner, ridhus, gemenskap och hästens välmående.">Hur väljer man rätt stallplats?</a></li>
+<li><a href="vanliga-fragor-stallplats.html" data-desc="Svar på frågor som ofta dyker upp inför en inflyttning.">Vanliga frågor om stallplats</a></li>
+<li><a href="stallplats-norrkoping.html" data-desc="Guide för dig som söker stallplats i Norrköping.">Stallplats i Norrköping – så väljer du rätt stall</a></li>
+<li><a href="stallplats-nara-norrkoping.html" data-desc="Guide för dig som söker stallplats i eller nära Norrköping.">Stallplats nära Norrköping – vad ska man tänka på?</a></li>
+<li><a href="checklista-flytt-haststall.html" data-desc="Praktisk guide när du ska flytta hästen till ett nytt stall.">Checklista inför flytt till nytt häststall</a></li>
+<li><a href="fordelar-med-mindre-privatstall.html" data-desc="Mindre stall med lugn miljö, personlig kontakt och stark gemenskap.">Fördelar med mindre privatstall</a></li>
+<li><a href="naturnara-hasthallning.html" data-desc="Hur miljö, hagar och dagliga rutiner påverkar hästens välmående.">Fördelar med naturnära hästhållning</a></li>
+<li><a href="Box-eller-losdrift.html" data-desc="Skillnader, för- och nackdelar med box och lösdrift.">Box eller lösdrift – vad passar din häst?</a></li>
+<li><a href="hur-ser-en-bra-hasthage-ut.html" data-desc="Det här bör du titta efter när du bedömer hagar, underlag, stängsel och utemiljö.">Hur ser en bra hästhage ut?</a></li>
+<li><a href="Hasthage.html" data-desc="Vad som kännetecknar en bra hästhage och påverkar hästens trivsel och säkerhet.">Hur stor ska en hästhage vara?</a></li>
+<li><a href="ridhuset-med-andra-ekipage.html" data-desc="Regler, säkerhet och hänsyn för en trygg träningsmiljö.">Ridhuset tillsammans med andra ekipage</a></li>
+</ul>
+</section>
+
+<!-- ---------- KOSTNADER ---------- -->
+<section class="cat" data-cat="kostnad">
+<h2>💰 Kostnader <small></small></h2>
+<ul>
+<li><a href="vad-kostar-det-att-ha-hast.html" data-desc="Månadskostnader för stallplats, foder, försäkring, hovslagare och veterinärvård.">Vad kostar det att ha häst? Komplett guide</a></li>
+<li><a href="Kostnad-hast.html" data-desc="Kostnader för stallplats, foder, försäkring, hovslagare, veterinärvård och utrustning.">Vad kostar det att ha häst?</a></li>
+<li><a href="vad-kostar-en-stallplats-i-sverige.html" data-desc="Vanliga priser för stallplatser, vad som påverkar kostnaden och vad som brukar ingå.">Vad kostar en stallplats i Sverige?</a></li>
+<li><a href="vad-kostar-det-att-forsakra-en-hast.html" data-desc="Vad en hästförsäkring vanligtvis kostar och vad som påverkar priset.">Vad kostar det att försäkra en häst?</a></li>
+<li><a href="Forsakra-hast.html" data-desc="Hästförsäkringar, självrisker och veterinärvård.">Försäkra häst – vilken försäkring behöver du?</a></li>
+<li><a href="vad-kostar-hovslagare-for-hast.html" data-desc="Kostnader för verkning, skoning och annan hovvård.">Vad kostar hovslagare för häst?</a></li>
+</ul>
+</section>
+
+<!-- ---------- HÄLSA & SJUKDOMAR ---------- -->
+<section class="cat" data-cat="halsa">
+<h2>🩺 Hälsa & sjukdomar <small></small></h2>
+<ul>
+<li><a href="Vanliga-sjukdomar-hos-hast.html" data-desc="Vanliga hälsoproblem hos hästar, symptom och när veterinär bör kontaktas.">Vanliga sjukdomar hos häst</a></li>
+<li><a href="Vad-ar-kolik-hos-hast.html" data-desc="Symptom på kolik, orsaker och när veterinär bör kontaktas.">🚨 Vad är kolik hos häst?</a></li>
+<li><a href="Fang-hos-hast.html" data-desc="Tecken på fång och hur du minskar risken.">Fång hos häst – symptom, orsaker och förebyggande åtgärder</a></li>
+<li><a href="Vad-ar-EMS-hos-hast.html" data-desc="Equine Metabolic Syndrome, symptom och risken för fång.">Vad är EMS hos häst?</a></li>
+<li><a href="PPID-hos-hast.html" data-desc="Cushings sjukdom: symptom, diagnos och behandling.">PPID hos häst (Cushings sjukdom)</a></li>
+<li><a href="Vad-ar-spatt-hos-hast.html" data-desc="Symptom på spatt, hur sjukdomen påverkar hästen och behandling.">Vad är spatt hos häst?</a></li>
+<li><a href="Magsar-hos-hast.html" data-desc="Tecken på magsår och hur utfodring, träning och miljö påverkar risken.">Magsår hos häst – symptom och behandling</a></li>
+<li><a href="Mask-hos-hast.html" data-desc="Hur du upptäcker mask, träckprov och minskad smittspridning i hagen.">Mask hos häst – symptom och avmaskning</a></li>
+<li><a href="Los-avforing-hos-hast.html" data-desc="Varför hästar får lös avföring och när du ska kontakta veterinär.">Lös avföring hos häst – orsaker och behandling</a></li>
+<li><a href="Halta-hos-hast.html" data-desc="Tecken på hälta och när veterinär bör kontaktas.">Hälta hos häst – orsaker och symptom</a></li>
+<li><a href="Mugg-hos-hast.html" data-desc="Hudproblem, behandling och förebyggande av mugg.">Mugg hos häst – symptom och behandling</a></li>
+<li><a href="Regnskallor-hos-hast.html" data-desc="Hudproblem och hur hästen kan återhämta sig från regnskållor.">Regnskållor hos häst – symptom och behandling</a></li>
+<li><a href="Sommareksem-hos-hast.html" data-desc="Lindra klådan och förebygg besvär under sommaren.">Sommareksem hos häst – symptom och behandling</a></li>
+</ul>
+</section>
+
+<!-- ---------- SKÖTSEL & TRÄNING ---------- -->
+<section class="cat" data-cat="skotsel">
+<h2>🌾 Skötsel & träning <small></small></h2>
+<ul>
+<li><a href="hastvalfard-i-fokus.html" data-desc="Hur rätt rutiner kan skapa trygghet och utveckling för hästen.">Hästvälfärd i fokus</a></li>
+<li><a href="Foder-for-hast.html" data-desc="Grovfoder, kraftfoder, tillskott och en sund foderstat.">Foder för häst – det här behöver du veta</a></li>
+<li><a href="Hovvard-for-hast.html" data-desc="Varför hovvård är viktigt och hur ofta hovslagaren bör komma.">Hovvård för häst – grunden till en frisk häst</a></li>
+<li><a href="Vinterhast.html" data-desc="Hjälp hästen att må bra under vintern med rätt foder, motion, vatten och skötsel.">Så tar du hand om hästen under vintern</a></li>
+<li><a href="Sommarhast.html" data-desc="Varma dagar, bete, insekter och andra sommarutmaningar.">Så tar du hand om hästen under sommaren</a></li>
+<li><a href="mer-av-traningen.html" data-desc="Tips för planering, variation och långsiktig utveckling.">Så får du ut mer av träningen</a></li>
+<li><a href="Hur-mycket-motion-behover-en-hast.html" data-desc="Hur mycket motion en häst behöver och vad som påverkar behovet.">Hur mycket motion behöver en häst?</a></li>
+<li><a href="Hur-ofta-ska-man-rida-en-hast.html" data-desc="Balans mellan träning, vila och återhämtning.">Hur ofta ska man rida en häst?</a></li>
+<li><a href="Hur-lange-lever-en-hast.html" data-desc="Hur länge hästar vanligtvis lever och vad som påverkar livslängden.">Hur länge lever en häst?</a></li>
+</ul>
+</section>
+
+</div>
+
+<p id="noResults">Inga artiklar matchade din sökning.</p>
 
 </div>
 <a class="back" href="https://ringstadstallarna.se">🏠 Till RingstadStallarna</a>
-</div>
 
 <script>
 const searchInput = document.getElementById('searchInput');
+const wishBtns    = document.querySelectorAll('.wish-btn');
+const resetBtn    = document.getElementById('resetBtn');
+const featured    = document.getElementById('featured');
+const sections    = document.querySelectorAll('.cat');
+const noResults   = document.getElementById('noResults');
+let activeCat = 'alla';
 
-searchInput.addEventListener('keyup', function() {
-const value = this.value.toLowerCase();
-const cards = document.querySelectorAll('.card');
+// Visa antal artiklar vid varje kategorirubrik
+sections.forEach(sec => {
+  const n = sec.querySelectorAll('li').length;
+  sec.querySelector('small').textContent = n + ' artiklar';
+});
 
-cards.forEach(card => {
-const text = card.innerText.toLowerCase();
-card.style.display = text.includes(value) ? '' : 'none';
+function apply() {
+  const q = searchInput.value.toLowerCase().trim();
+  let totalVisible = 0;
+
+  sections.forEach(sec => {
+    const catOk = activeCat === 'alla' || sec.dataset.cat === activeCat;
+    let secVisible = 0;
+
+    sec.querySelectorAll('li').forEach(li => {
+      const a = li.querySelector('a');
+      const hay = (a.textContent + ' ' + (a.dataset.desc || '')).toLowerCase();
+      const show = catOk && hay.includes(q);
+      li.hidden = !show;
+      if (show) secVisible++;
+    });
+
+    sec.hidden = secVisible === 0;
+    totalVisible += secVisible;
+  });
+
+  // "Börja här" visas bara i startläget
+  featured.hidden = !(activeCat === 'alla' && q === '');
+  resetBtn.hidden = activeCat === 'alla';
+  noResults.style.display = totalVisible === 0 ? 'block' : 'none';
+}
+
+wishBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const same = btn.classList.contains('active');
+    wishBtns.forEach(b => b.classList.remove('active'));
+    if (same) {
+      activeCat = 'alla';
+    } else {
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+    }
+    apply();
+    if (activeCat !== 'alla') {
+      document.getElementById('cats').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
 });
+
+resetBtn.addEventListener('click', () => {
+  wishBtns.forEach(b => b.classList.remove('active'));
+  activeCat = 'alla';
+  apply();
 });
+
+searchInput.addEventListener('input', apply);
+apply();
 </script>
 
 </body>
