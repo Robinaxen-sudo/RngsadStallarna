@@ -818,9 +818,128 @@ footer{
 }
 </script>
 
+
+<!-- ===== SPLASH-INTRO (RingstadStallarna) ===== -->
+<style>
+.rs-splash{display:none;position:fixed;inset:0;z-index:99999;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 45%,#1d3426 0%,#0e1a13 70%);
+  color:var(--text,#F7F3ED);transition:opacity .7s ease,visibility .7s}
+html.rs-on .rs-splash{display:grid}
+html.rs-on,html.rs-on body{overflow:hidden}
+.rs-splash.rs-out{opacity:0;visibility:hidden}
+
+.rs-sparks{position:absolute;inset:0;pointer-events:none}
+.rs-sparks i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;
+  background:#f6e3a1;box-shadow:0 0 8px 2px rgba(217,180,91,.6);opacity:0;animation:rsFloat linear infinite}
+@keyframes rsFloat{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}
+  100%{transform:translateY(-105vh) translateX(var(--dx)) scale(1.2);opacity:0}}
+
+.rs-brand{position:relative;display:flex;align-items:center;justify-content:center;padding:0 16px}
+.rs-logo{width:clamp(96px,19vw,160px);height:auto;flex:none;overflow:visible;animation:rsGlow 1.6s ease-in-out 2.2s 1}
+.rs-logo .rs-line{fill:none;stroke:url(#rsStroke);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1}
+.rs-logo .rs-head{animation:rsDraw 1.6s cubic-bezier(.5,0,.3,1) .2s forwards}
+.rs-logo .rs-mane{stroke:#d9b45b;stroke-width:2.2}
+.rs-logo .rs-m1{animation:rsDraw 1s ease-in-out .6s forwards}
+.rs-logo .rs-m2{animation:rsDraw 1s ease-in-out .8s forwards}
+.rs-logo .rs-m3{animation:rsDraw 1s ease-in-out 1s forwards}
+.rs-logo .rs-m4{animation:rsDraw .9s ease-in-out 1.2s forwards}
+.rs-logo .rs-detail{stroke:#d9b45b;stroke-width:2;animation:rsDraw .8s ease-out 1.6s forwards}
+.rs-logo .rs-fill{opacity:0;animation:rsFade 1s ease-out 1.6s forwards}
+.rs-logo .rs-eye{fill:#f6e3a1;opacity:0;animation:rsFade .4s ease-out 2s forwards}
+.rs-logo .rs-spark{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center;animation:rsTwinkle .9s ease-out 2.1s forwards}
+
+.rs-name-wrap{overflow:hidden;max-width:0;animation:rsOpen 1s cubic-bezier(.7,0,.2,1) 2.1s forwards}
+.rs-name{display:block;padding:6px 4px 6px clamp(10px,2.5vw,24px);white-space:nowrap;
+  transform:translateX(-105%);animation:rsSlide 1s cubic-bezier(.7,0,.2,1) 2.1s forwards}
+.rs-name b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;
+  font-size:clamp(26px,7vw,64px);letter-spacing:.03em;line-height:1.05;
+  background:linear-gradient(100deg,#F7F3ED 0%,#F7F3ED 40%,#f6e3a1 50%,#F7F3ED 60%,#F7F3ED 100%);
+  background-size:250% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:rsShimmer 1.4s ease-in-out 3s forwards}
+.rs-name .rs-rule{display:block;height:1px;margin:8px 0;background:linear-gradient(90deg,#D4AF37,transparent);
+  transform-origin:left;transform:scaleX(0);animation:rsGrow .7s ease-out 2.9s forwards}
+.rs-name small{display:block;font-family:'Inter',sans-serif;font-size:clamp(8px,1.6vw,16px);
+  letter-spacing:.6em;text-transform:uppercase;color:#D4AF37;opacity:0;animation:rsSub 1s ease-out 2.9s forwards}
+
+@keyframes rsDraw{to{stroke-dashoffset:0}}
+@keyframes rsFade{to{opacity:1}}
+@keyframes rsOpen{to{max-width:820px}}
+@keyframes rsSlide{to{transform:translateX(0)}}
+@keyframes rsShimmer{to{background-position:0% 0}}
+@keyframes rsGrow{to{transform:scaleX(1)}}
+@keyframes rsSub{to{opacity:1;letter-spacing:.3em}}
+@keyframes rsTwinkle{0%{opacity:0;transform:scale(0) rotate(0)}40%{opacity:1;transform:scale(1.4) rotate(45deg)}100%{opacity:0;transform:scale(0) rotate(90deg)}}
+@keyframes rsGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(217,180,91,0))}50%{filter:drop-shadow(0 0 14px rgba(217,180,91,.65))}}
+
+.rs-splash .rs-skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  padding:8px 20px;background:transparent;color:#D4AF37;border:1px solid rgba(212,175,55,.6);
+  border-radius:999px;font:400 .85rem 'Inter',sans-serif;letter-spacing:.08em;cursor:pointer}
+.rs-splash .rs-skip:hover{background:#D4AF37;color:#111}
+</style>
+
 </head>
 
 <body>
+
+<script>
+/* Visa splash en gång per besök, inte om besökaren har "minska rörelse" påslaget */
+try{
+  if(!sessionStorage.getItem('rsSplash') &&
+     !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    document.documentElement.classList.add('rs-on');
+  }
+}catch(e){}
+</script>
+
+<div class="rs-splash" id="rsSplash" aria-hidden="true">
+  <div class="rs-sparks" id="rsSparks"></div>
+
+  <div class="rs-brand">
+    <svg class="rs-logo" viewBox="0 0 200 200">
+      <defs>
+        <linearGradient id="rsFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f3d98b" stop-opacity=".38"/>
+          <stop offset="1" stop-color="#b8892f" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="rsStroke" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="195">
+          <stop offset="0" stop-color="#e8c97a"/>
+          <stop offset="1" stop-color="#e8c97a" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <path class="rs-fill" fill="url(#rsFill)"
+        d="M76 46 C77 34 82 22 88 14 C93 24 98 34 100 44 C112 52 124 74 138 96 C146 108 156 122 164 134 C170 140 172 150 168 156 C164 164 154 166 148 163 C140 160 134 158 128 154 C120 160 110 158 104 148 C100 160 102 176 98 192 L40 192 C44 150 50 100 58 72 C62 60 70 52 76 46 Z"/>
+
+      <path class="rs-line rs-head" pathLength="1"
+        d="M40 192 C44 150 50 100 58 72 C62 60 70 52 76 46 C77 34 82 22 88 14 C93 24 98 34 100 44 C112 52 124 74 138 96 C146 108 156 122 164 134 C170 140 172 150 168 156 C164 164 154 166 148 163 C140 160 134 158 128 154 C120 160 110 158 104 148 C100 160 102 176 98 192"/>
+
+      <path class="rs-line rs-mane rs-m1" pathLength="1" d="M76 50 C60 56 44 80 38 124 C36 138 38 150 42 160"/>
+      <path class="rs-line rs-mane rs-m2" pathLength="1" d="M72 60 C56 72 40 104 34 140 C33 152 36 162 40 170"/>
+      <path class="rs-line rs-mane rs-m3" pathLength="1" d="M68 70 C54 86 42 114 32 150"/>
+      <path class="rs-line rs-mane rs-m4" pathLength="1" d="M80 40 C64 40 50 54 42 72"/>
+
+      <path class="rs-line rs-detail" pathLength="1" d="M104 74 C108 67 118 67 123 74 C118 81 108 81 104 74 Z"/>
+      <path class="rs-line rs-detail" pathLength="1" d="M153 131 C157 128 162 130 163 135"/>
+      <path class="rs-line rs-detail" pathLength="1" d="M150 157 C156 154 161 152 165 151"/>
+      <path class="rs-line rs-detail" pathLength="1" d="M98 96 C106 112 114 126 120 142"/>
+      <circle class="rs-eye" cx="113" cy="74" r="3.4"/>
+      <path class="rs-spark" d="M113 62 L115 72 L125 74 L115 76 L113 86 L111 76 L101 74 L111 72 Z"/>
+    </svg>
+
+    <div class="rs-name-wrap">
+      <span class="rs-name">
+        <b>RingstadStallarna</b>
+        <span class="rs-rule"></span>
+        <small>Inackordering &amp; träning</small>
+      </span>
+    </div>
+  </div>
+
+  <button type="button" class="rs-skip" id="rsSkip">Hoppa över</button>
+</div>
+
 <main>
   
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M3SVNP8D"></script>
@@ -1253,5 +1372,35 @@ document.querySelector('form').addEventListener('submit', function() {
 </script>
 
 </main>
+
+<script>
+/* Splash-intro: stängs av sig själv efter ca 4,4 s eller med "Hoppa över" */
+(function(){
+  var root = document.documentElement;
+  var sp = document.getElementById('rsSplash');
+  if(!sp || !root.classList.contains('rs-on')) return;
+
+  var box = document.getElementById('rsSparks');
+  for(var i=0;i<14;i++){
+    var d = document.createElement('i');
+    d.style.left = (Math.random()*100)+'vw';
+    d.style.setProperty('--dx',(Math.random()*80-40)+'px');
+    d.style.animationDuration = (6+Math.random()*6)+'s';
+    d.style.animationDelay = (Math.random()*4)+'s';
+    box.appendChild(d);
+  }
+
+  var done = false, timer;
+  function closeSplash(){
+    if(done) return; done = true; clearTimeout(timer);
+    try{ sessionStorage.setItem('rsSplash','1'); }catch(e){}
+    sp.classList.add('rs-out');
+    setTimeout(function(){ root.classList.remove('rs-on'); sp.style.display='none'; }, 750);
+  }
+  timer = setTimeout(closeSplash, 4400);
+  document.getElementById('rsSkip').addEventListener('click', closeSplash);
+})();
+</script>
+
 </body>
 </html>
