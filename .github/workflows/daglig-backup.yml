@@ -1,0 +1,37 @@
+name: Daglig backup RingstadStallarna
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+      timezone: 'Europe/Stockholm'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hamta hemsidan
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Skapa sakerhetskopia
+        run: |
+          mkdir -p backup
+          DATUM=$(date -u +%Y-%m-%d_%H-%M)
+
+          git bundle create backup/historik.bundle --all
+
+          zip -r "backup/RingstadStallarna-$DATUM.zip" . \
+            -x ".git/*" "backup/*"
+
+      - name: Spara backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: RingstadStallarna-backup-${{ github.run_id }}
+          path: backup/
+          retention-days: 90
