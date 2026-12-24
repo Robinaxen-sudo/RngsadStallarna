@@ -1,0 +1,56 @@
+name: RingstadStallarna Backup
+
+on:
+  schedule:
+    - cron: '0 09 * * *'
+      timezone: 'Europe/Stockholm'
+    - cron: '0 21 * * *'
+      timezone: 'Europe/Stockholm'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hamta hemsidans filer
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Installera rclone
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rclone
+
+      - name: Anslut Google Drive
+        env:
+          RCLONE_SECRET: ${{ secrets.RCLONE_CONFIG }}
+        run: |
+          mkdir -p "$HOME/.config/rclone"
+          printf '%s\n' "$RCLONE_SECRET" > "$HOME/.config/rclone/rclone.conf"
+          chmod 600 "$HOME/.config/rclone/rclone.conf"
+
+      - name: Skapa sakerhetskopia
+        run: |
+          mkdir -p backup
+          DATUM=$(TZ=Europe/Stockholm date +%Y-%m-%d_%H-%M-%S)
+
+          git bundle create backup/historik.bundle --all
+
+          zip -r "backup/RingstadStallarna-$DATUM.zip" . \
+            -x ".git/*" "backup/*"
+
+      - name: Ladda upp till Google Drive
+        run: |
+          rclone copy backup/ \
+            "gdrive:RingstadStallarna Backup" \
+            --verbose
+
+      - name: Bekrafta backup
+        run: |
+          echo "Backup uppladdad till Google Drive!"
