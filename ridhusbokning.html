@@ -491,10 +491,15 @@ if (antalBokningar >= 6) {
 
     };
 
-const { error } =
-await db
-    .from('RIDHUS_BOKNINGAR')
-    .insert([bokning]);
+const { data, error } = await db.rpc('ridhus_create_booking', {
+  p_datum: bokning.datum,
+  p_tid: bokning.tid,
+  p_ryttartyp: bokning.ryttartyp,
+  p_namn: bokning.namn,
+  p_telefon: bokning.telefon,
+  p_epost: bokning.epost,
+  p_meddelande: bokning.meddelande
+});
 
 if(error){
     console.error(error);
