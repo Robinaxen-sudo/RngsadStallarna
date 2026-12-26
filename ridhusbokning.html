@@ -250,10 +250,10 @@ async function hamtaBokningar() {
 
  const valtDatum = bookingDate.value;
 
- const { data, error } = await db
- .from('RIDHUS_BOKNINGAR')
- .select('*')
- .eq('datum', valtDatum);
+const { data, error } = await db
+  .rpc('ridhus_slot_counts', {
+    p_datum: valtDatum
+  });
 
  if(error){
   console.error(error);
@@ -264,8 +264,8 @@ async function hamtaBokningar() {
 
   const tid = slot.dataset.time || slot.textContent;
 
-  const antalBokningar =
-  data.filter(b => b.tid === tid).length;
+const antalBokningar =
+  Number(data.find(b => b.tid === tid)?.antal || 0);
 
    const nu = new Date();
 
