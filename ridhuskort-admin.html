@@ -40,8 +40,18 @@ async function checkAdmin(user, token){
   try{
     const verified=await db.auth.getUser(token);
     if(verified.error||verified.data.user?.id!==user.id){showLogin('Sessionen kunde inte verifieras: '+(verified.error?.message||'Kontot matchar inte'),true);return;}
-    const {data,error}=await db.rpc('is_ridhus_admin');
-    if(error){showLogin('Behörighetskontroll misslyckades: '+error.message,true);return;}
+    const response=await fetch('https://demanqazbewubywncgst.supabase.co/rest/v1/rpc/is_ridhus_admin',{
+      method:'POST',
+      headers:{
+        'apikey':'sb_publishable_asApF37M5MQuVdovd5aKyw_X_lOPqMT',
+        'Authorization':'Bearer '+token,
+        'Content-Type':'application/json'
+      },
+      body:'{}'
+    });
+    const result=await response.json();
+    if(!response.ok){showLogin('Behörighetskontroll misslyckades ('+response.status+'): '+(result.message||result.error||'Okänt fel'),true);return;}
+    const data=result;
     if(data===true){showDashboard(user.email);return;}
     showLogin('Inloggningen fungerar, men kontot saknar administratörsbehörighet i detta Supabase-projekt.',true);
   }catch(err){showLogin('Kontrollfel: '+(err.message||'Okänt fel'),true);}
