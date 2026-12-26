@@ -64,7 +64,7 @@ $('loginForm').addEventListener('submit',async e=>{
  finally{btn.disabled=false;btn.textContent='Logga in'}
 });
 $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();showLogin('Du är utloggad.');});
-checkAdmin();
+showLogin('Ange din e-postadress och ditt lösenord för att logga in.');
 })();
 </script>
 </body></html>
