@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="sv">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administration | RingstadStallarna</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--panel:#191919;--gold:#d4af37;--muted:#c9c5b9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:16px system-ui,-apple-system,Arial,sans-serif}header{padding:32px 18px;text-align:center;background:radial-gradient(ellipse at top,#3a2d15,#0b0b0b 75%);border-bottom:1px solid #43371e}header small{color:var(--gold);letter-spacing:.22em}h1{color:var(--gold);font-size:clamp(1.8rem,6vw,3rem);margin:12px 0}h2{color:var(--gold);margin-top:0}main{max-width:1080px;margin:28px auto;padding:0 16px}.panel,.tile{background:linear-gradient(145deg,#242019,#161616);border:1px solid #53482a;border-radius:18px;padding:clamp(18px,4vw,28px)}.login{max-width:480px;margin:35px auto}label{display:block;font-weight:650;margin:18px 0 7px}input{width:100%;padding:14px;border-radius:10px;border:1px solid #777;background:#252525;color:#fff;font:inherit}button{border:0;background:var(--gold);color:#17120a;padding:13px 17px;border-radius:10px;font:inherit;font-weight:750;cursor:pointer}button:disabled{opacity:.6;cursor:wait}button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:2px}.primary{width:100%;margin-top:22px}.muted{color:var(--muted);line-height:1.6}.error{color:#ffaaaa}.success{color:#b6edc4}.hidden{display:none!important}.topbar{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.tile h3{color:var(--gold);margin:0 0 12px}.tile p{color:var(--muted);line-height:1.5}.pill{display:inline-block;padding:6px 11px;border:1px solid #9d813e;border-radius:20px;color:#f3d77f;font-size:.85rem}.status{padding:14px 18px;background:#242016;border-left:3px solid var(--gold);border-radius:8px;margin-top:22px;color:#e6ddc8}footer{text-align:center;color:#aaa;padding:30px}a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header><small>RINGSTADSTALLARNA</small><h1>RIDHUSKORT · ADMIN</h1><p class="muted">Din kontrollpanel för ridhuskort</p></header>
+<main>
+<section class="panel login" id="loginPanel">
+<h2>🔐 Administratörsinloggning</h2><p class="muted">Logga in med ditt registrerade Supabase-konto.</p>
+<form id="loginForm"><label for="email">E-postadress</label><input id="email" type="email" autocomplete="username" required><label for="password">Lösenord</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" id="loginBtn" type="submit">Logga in</button></form><p id="loginMessage" role="status" aria-live="polite"></p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="topbar"><div><h2>Välkommen tillbaka! 🐴</h2><div id="signedInEmail" class="muted"></div></div><button type="button" id="logoutBtn">Logga ut</button></div>
+<div class="grid">
+<article class="tile"><h3>💰 Försäljning</h3><span class="pill">Kommande funktion</span><p>Här kommer försäljningsstatistik och bekräftade betalningar att visas.</p></article>
+<article class="tile"><h3>⏳ Väntande betalningar</h3><span class="pill">Kommande funktion</span><p>Här kommer du att kunna granska Swish-betalningar innan kort aktiveras.</p></article>
+<article class="tile"><h3>🎫 Aktiva ridhuskort</h3><span class="pill">Kommande funktion</span><p>Här visas giltighetstid och kundernas aktiva kort.</p></article>
+<article class="tile"><h3>📅 Bokningar</h3><span class="pill">Kommande funktion</span><p>Här visas kortens användning och framtida bokningar.</p></article>
+<article class="tile"><h3>👥 Kunder</h3><span class="pill">Kommande funktion</span><p>Här kan du senare hantera kortinnehavare.</p></article>
+<article class="tile"><h3>⚙️ Inställningar</h3><span class="pill">Kommande funktion</span><p>Här kan du senare ändra priser och bokningsregler.</p></article>
+</div><p class="status">✅ Administratörsinloggningen är aktiv. Beställningar och betalningar visas ännu inte i den här versionen.</p>
+</section>
+</main><footer><a href="https://ringstadstallarna.se/">Till startsidan</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{'use strict';
+const db=window.supabase.createClient('https://demanqazbewubywncgst.supabase.co','sb_publishable_asApF37M5MQuVdovd5aKyw_X_lOPqMT');
+const $=id=>document.getElementById(id);
+let checking=false;
+function showDashboard(email){$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signedInEmail').textContent=email||'';}
+function showLogin(message='',error=false){$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('loginMessage').className=error?'error':'muted';$('loginMessage').textContent=message;}
+async function checkAdmin(){if(checking)return;checking=true;try{const {data:{user},error:userError}=await db.auth.getUser();if(userError||!user){showLogin();return}const {data,isError,error}=await db.rpc('is_ridhus_admin');if(error||isError){showLogin('Kunde inte kontrollera behörigheten: '+(error?.message||'Okänt fel'),true);return}if(data===true){showDashboard(user.email)}else{await db.auth.signOut();showLogin('Detta konto saknar administratörsbehörighet.',true)}}catch(err){showLogin('Anslutningen misslyckades. Kontrollera internetanslutningen.',true)}finally{checking=false}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn');btn.disabled=true;btn.textContent='Loggar in…';$('loginMessage').textContent='';try{const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('password').value='';if(error){showLogin('Inloggningen misslyckades: '+error.message,true);return}await checkAdmin()}catch{showLogin('Det gick inte att ansluta till Supabase.',true)}finally{btn.disabled=false;btn.textContent='Logga in'}});
+$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();showLogin('Du är utloggad.');});
+checkAdmin();
+})();
+</script>
+</body></html>
