@@ -32,36 +32,31 @@
 (()=>{'use strict';
 const db=window.supabase.createClient('https://demanqazbewubywncgst.supabase.co','sb_publishable_asApF37M5MQuVdovd5aKyw_X_lOPqMT');
 const $=id=>document.getElementById(id);
-let checkPromise=null;
 function showDashboard(email){$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signedInEmail').textContent=email||'';}
 function showLogin(message='',error=false){$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('loginMessage').className=error?'error':'muted';$('loginMessage').textContent=message;}
-async function withTimeout(promise){return await Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Servern svarade inte. Försök igen.')),15000))]);}
-function checkAdmin(){
- if(checkPromise)return checkPromise;
- checkPromise=(async()=>{
-  showLogin('Kontrollerar din inloggning och administratörsbehörighet…');
+async function checkAdmin(user, token){
+  showLogin('Inloggad. Kontrollerar administratörsbehörighet…');
+  if(!user||!token){showLogin('Supabase skickade ingen aktiv session. Kontrollera kontot i Authentication → Users.',true);return;}
   try{
-   const {data:{user},error:userError}=await withTimeout(db.auth.getUser());
-   if(userError||!user){showLogin('Ingen aktiv inloggning hittades.',true);return}
-   const {data,error}=await withTimeout(db.rpc('is_ridhus_admin'));
-   if(error){showLogin('Behörighetskontrollen misslyckades: '+error.message,true);return}
-   if(data===true){showDashboard(user.email)}
-   else{showLogin('Kontot är inloggat men saknar administratörsbehörighet.',true)}
-  }catch(err){showLogin('Fel vid kontroll: '+(err.message||'Okänt fel'),true)}
- })().finally(()=>{checkPromise=null});
- return checkPromise;
+    const verified=await db.auth.getUser(token);
+    if(verified.error||verified.data.user?.id!==user.id){showLogin('Sessionen kunde inte verifieras: '+(verified.error?.message||'Kontot matchar inte'),true);return;}
+    const {data,error}=await db.rpc('is_ridhus_admin');
+    if(error){showLogin('Behörighetskontroll misslyckades: '+error.message,true);return;}
+    if(data===true){showDashboard(user.email);return;}
+    showLogin('Inloggningen fungerar, men kontot saknar administratörsbehörighet i detta Supabase-projekt.',true);
+  }catch(err){showLogin('Kontrollfel: '+(err.message||'Okänt fel'),true);}
 }
 $('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();const btn=$('loginBtn');btn.disabled=true;btn.textContent='Loggar in…';
- showLogin('Kontrollerar e-post och lösenord…');
- try{
-  const {error}=await withTimeout(db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value}));
-  $('password').value='';
-  if(error){showLogin('Inloggningen misslyckades: '+error.message,true);return}
-  showLogin('Inloggningen lyckades! Kontrollerar administratörsbehörighet…');
-  await checkAdmin();
- }catch(err){showLogin('Inloggningsfel: '+(err.message||'Okänt fel'),true)}
- finally{btn.disabled=false;btn.textContent='Logga in'}
+  e.preventDefault();
+  const btn=$('loginBtn');btn.disabled=true;btn.textContent='Loggar in…';
+  showLogin('Kontrollerar e-post och lösenord…');
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+    $('password').value='';
+    if(error){showLogin('Inloggningen misslyckades: '+error.message,true);return;}
+    await checkAdmin(data?.user,data?.session?.access_token);
+  }catch(err){showLogin('Inloggningsfel: '+(err.message||'Okänt fel'),true);}
+  finally{btn.disabled=false;btn.textContent='Logga in';}
 });
 $('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();showLogin('Du är utloggad.');});
 showLogin('Ange din e-postadress och ditt lösenord för att logga in.');
