@@ -445,13 +445,21 @@ document
 .addEventListener('submit', async (e) => {
 
     e.preventDefault();
-const { data: befintligaBokningar } = await db
-  .from('RIDHUS_BOKNINGAR')
-  .select('*')
-  .eq('datum', bookingDate.value)
-  .eq('tid', valdTid.value);
+const { data: befintligaBokningar, error: kontrollFel } = await db
+  .rpc('ridhus_slot_counts', {
+    p_datum: bookingDate.value
+  });
 
-if (befintligaBokningar.length >= 6) {
+if (kontrollFel || !Array.isArray(befintligaBokningar)) {
+  alert('Kunde inte kontrollera lediga tider. Försök igen.');
+  return;
+}
+
+const antalBokningar = Number(
+  befintligaBokningar.find(b => b.tid === valdTid.value)?.antal || 0
+);
+
+if (antalBokningar >= 6) {
   alert('⛔ Tiden är fullbokad! (Endast 6 Ekipage).');
   return;
 }
