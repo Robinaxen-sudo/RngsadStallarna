@@ -26,9 +26,11 @@ function addButtons(){
       if(!confirm(`Vill du verkligen avboka bokning ${id}? Ett tillfälle återförs till ditt 10-kort.`))return;
       busy=true;button.disabled=true;status.textContent='Avbokar…';
       try{
-        const tokenKey=Object.keys(localStorage).find(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'));
-        const raw=tokenKey?JSON.parse(localStorage.getItem(tokenKey)):null;
-        const token=raw?.access_token;
+        if(!window.supabase?.createClient)throw Error('Inloggningen kunde inte läsas.');
+        const authClient=window.supabase.createClient(base,key);
+        const {data:{session},error:sessionError}=await authClient.auth.getSession();
+        if(sessionError)throw sessionError;
+        const token=session?.access_token;
         if(!token)throw Error('Logga in igen innan du avbokar.');
         const response=await fetch(base+'/rest/v1/rpc/ridhus_cancel_card_booking',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({p_booking_id:id})});
         const result=await response.json().catch(()=>null);
