@@ -9,6 +9,16 @@ const url='https://demanqazbewubywncgst.supabase.co/functions/v1/create-ridhus-o
 const key='sb_publishable_asApF37M5MQuVdovd5aKyw_X_lOPqMT';
       const db = window.supabase.createClient(
   'https://demanqazbewubywncgst.supabase.co',
+  key,
+  {
+    auth: {
+      storageKey: 'sb-demanqazbewubywncgst-auth-token',
+      persistSession: true,
+      autoRefreshToken: true
+    }
+  }
+); window.supabase.createClient(
+  'https://demanqazbewubywncgst.supabase.co',
   key
 );
 const types=[['day','Dagskort',120,'1 vald dag · 1 bokning'],['week','Veckokort',250,'7 dagar · max 3 framtida bokningar'],['month','Månadskort',450,'30 dagar · max 3 framtida bokningar'],['ten','10-kort',900,'10 tillfällen · max 3 framtida bokningar'],['year','Årskort',3500,'12 månader · max 5 framtida bokningar']];
