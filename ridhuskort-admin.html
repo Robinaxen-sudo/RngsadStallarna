@@ -35,6 +35,29 @@
 const db=window.supabase.createClient('https://demanqazbewubywncgst.supabase.co','sb_publishable_asApF37M5MQuVdovd5aKyw_X_lOPqMT');
 const $=id=>document.getElementById(id);
 let adminToken=null;
+      async function getAdminToken(){
+  const {data,error}=await db.auth.getSession();
+
+  if(error || !data.session){
+    throw new Error('Sessionen har gått ut. Logga in igen.');
+  }
+
+  const expiresAt=data.session.expires_at;
+
+  if(expiresAt && expiresAt-Date.now()/1000<60){
+    const refreshed=await db.auth.refreshSession();
+
+    if(refreshed.error || !refreshed.data.session){
+      throw new Error('Kunde inte förnya inloggningen.');
+    }
+
+    adminToken=refreshed.data.session.access_token;
+    return adminToken;
+  }
+
+  adminToken=data.session.access_token;
+  return adminToken;
+}
 function showDashboard(email){$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signedInEmail').textContent=email||'';}
 function showLogin(message='',error=false){$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('loginMessage').className=error?'error':'muted';$('loginMessage').textContent=message;}
 async function checkAdmin(user, token){
