@@ -182,7 +182,17 @@ Vald tid:
 </div>
 
 <form id="bookingForm">
+<div id="cardBookingSection" style="display:none;">
+  <label for="selectedCard" style="display:block;color:#D4AF37;margin-bottom:8px;">
+    🎫 Välj Ridhuskort
+  </label>
 
+  <select id="selectedCard">
+    <option value="">Välj ditt Ridhuskort</option>
+  </select>
+
+  <p id="cardBookingMessage" style="color:#aaa;font-size:14px;"></p>
+</div>
 <input
 type="text"
 id="valdTid"
