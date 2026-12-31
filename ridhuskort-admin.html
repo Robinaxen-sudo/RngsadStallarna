@@ -26,7 +26,19 @@
 <article class="tile"><h3>📅 Bokningar</h3><span class="pill">Kommande funktion</span><p>Här visas kortens användning och framtida bokningar.</p></article>
 <article class="tile"><h3>👥 Kunder</h3><span class="pill">Kommande funktion</span><p>Här kan du senare hantera kortinnehavare.</p></article>
 <article class="tile"><h3>⚙️ Inställningar</h3><span class="pill">Kommande funktion</span><p>Här kan du senare ändra priser och bokningsregler.</p></article>
-</div><section class="panel orders" aria-labelledby="ordersTitle"><div class="orders-head"><h2 id="ordersTitle">📋 Inkomna beställningar</h2><button id="refreshOrders" type="button">🔄 Uppdatera</button></div><p class="muted">Endast läsning. Kontrollera betalningen i Swish innan något kort aktiveras.</p><p id="ordersMessage" class="orders-msg" role="status" aria-live="polite"></p><div id="ordersList"></div></section><section class="panel orders" aria-labelledby="issuedTitle"><div class="orders-head"><h2 id="issuedTitle">🎫 Utfärdade ridhuskort</h2><button id="refreshCards" type="button">🔄 Uppdatera kort</button></div><p class="muted">Kort som har skapats efter godkänd betalning. Bokningskopplingen återstår.</p><p id="cardsMessage" class="orders-msg" role="status" aria-live="polite"></p><div id="issuedCardsList"></div></section><p class="status">✅ Administratörsinloggningen är aktiv. Beställningar och betalningar visas ännu inte i den här versionen.</p>
+</div><section class="panel orders" aria-labelledby="ordersTitle"><div class="orders-head"><h2 id="ordersTitle">📋 Inkomna beställningar</h2><button id="refreshOrders" type="button">🔄 Uppdatera</button></div><p class="muted">Endast läsning. Kontrollera betalningen i Swish innan något kort aktiveras.</p><p id="ordersMessage" class="orders-msg" role="status" aria-live="polite"></p>
+
+<div class="order-filters" style="display:flex;gap:10px;flex-wrap:wrap;margin:15px 0;">
+  <button type="button" id="showActiveOrders" style="background:#d4af37;color:#111;">
+    📋 Aktiva beställningar
+  </button>
+
+  <button type="button" id="showArchivedOrders" style="background:#333;color:#fff;">
+    📁 Arkiverade beställningar
+  </button>
+</div>
+
+<div id="ordersList"></div></section><section class="panel orders" aria-labelledby="issuedTitle"><div class="orders-head"><h2 id="issuedTitle">🎫 Utfärdade ridhuskort</h2><button id="refreshCards" type="button">🔄 Uppdatera kort</button></div><p class="muted">Kort som har skapats efter godkänd betalning. Bokningskopplingen återstår.</p><p id="cardsMessage" class="orders-msg" role="status" aria-live="polite"></p><div id="issuedCardsList"></div></section><p class="status">✅ Administratörsinloggningen är aktiv. Beställningar och betalningar visas ännu inte i den här versionen.</p>
 </section>
 </main><footer><a href="https://ringstadstallarna.se/">Till startsidan</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -35,6 +47,32 @@
 const db=window.supabase.createClient('https://demanqazbewubywncgst.supabase.co','sb_publishable_asApF37M5MQuVdovd5aKyw_X_lOPqMT');
 const $=id=>document.getElementById(id);
 let adminToken=null;
+      let orderFilter='active';
+
+function updateOrderFilterButtons(){
+  const active=$('showActiveOrders');
+  const archived=$('showArchivedOrders');
+
+  if(!active || !archived)return;
+
+  active.style.background=orderFilter==='active'?'#d4af37':'#333';
+  active.style.color=orderFilter==='active'?'#111':'#fff';
+
+  archived.style.background=orderFilter==='archived'?'#d4af37':'#333';
+  archived.style.color=orderFilter==='archived'?'#111':'#fff';
+}
+
+$('showActiveOrders').addEventListener('click',()=>{
+  orderFilter='active';
+  updateOrderFilterButtons();
+  loadOrders();
+});
+
+$('showArchivedOrders').addEventListener('click',()=>{
+  orderFilter='archived';
+  updateOrderFilterButtons();
+  loadOrders();
+});
       async function getAdminToken(){
   const {data,error}=await db.auth.getSession();
 
@@ -107,11 +145,24 @@ async function loadOrders(){
     const data=await response.json();
     if(!response.ok)throw new Error(data.message||'Serverfel '+response.status);
     if(!Array.isArray(data))throw new Error('Oväntat svar från databasen');
-    message.textContent=data.length+' beställningar hämtade'+(data.length===200?' (de 200 senaste)':'')+'.';
-    if(!data.length){message.textContent='Inga beställningar hittades.';return;}
+        const filteredOrders=data.filter(order=>
+  orderFilter==='archived'
+    ? Boolean(order.archived_at)
+    : !order.archived_at
+);
+    message.textContent=filteredOrders.length+
+  (orderFilter==='archived'?' arkiverade':' aktiva')+
+  ' beställningar visas'+
+  (data.length===200?' (bland de 200 senaste)':'')+'.';
+    if(!filteredOrders.length){
+  message.textContent=orderFilter==='archived'
+    ? 'Inga arkiverade beställningar.'
+    : 'Inga aktiva beställningar.';
+  return;
+}
     const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=text??'–';parent.append(el);return el};
     const row=(parent,label,value)=>{const r=add(parent,'div','','order-row');add(r,'span',label);add(r,'span',String(value??'–'))};
-    for(const order of data){
+    for(const order of filteredOrders){
       const article=add(list,'article','','order');add(article,'h3',order.card_name||order.card_type_id||'Ridhuskort');
       row(article,'Ordernummer',order.id);row(article,'Kund',order.customer_name);row(article,'E-post',order.customer_email);row(article,'Telefon',order.customer_phone);
       row(article,'Belopp',Number(order.amount_sek).toLocaleString('sv-SE')+' kr');row(article,'Startdatum',order.start_date);
@@ -160,6 +211,50 @@ async function loadOrders(){
       alert('Kunde inte arkivera: '+err.message);
       archiveBtn.disabled=false;
       archiveBtn.textContent='📁 Arkivera beställning';
+    }
+  });
+}
+          if(order.archived_at){
+  const restoreBtn=add(article,'button','♻️ Återställ beställning');
+  restoreBtn.type='button';
+  restoreBtn.style.background='#276749';
+  restoreBtn.style.color='#fff';
+  restoreBtn.style.marginTop='12px';
+
+  restoreBtn.addEventListener('click',async()=>{
+    if(!confirm('Vill du återställa beställning '+order.id+'?'))return;
+
+    restoreBtn.disabled=true;
+    restoreBtn.textContent='Återställer…';
+
+    try{
+      const token=await getAdminToken();
+
+      const response=await fetch(
+        'https://demanqazbewubywncgst.supabase.co/rest/v1/rpc/ridhus_admin_restore_order',
+        {
+          method:'POST',
+          headers:{
+            'apikey':'sb_publishable_asApF37M5MQuVdovd5aKyw_X_lOPqMT',
+            'Authorization':'Bearer '+token,
+            'Content-Type':'application/json'
+          },
+          body:JSON.stringify({p_order_id:order.id})
+        }
+      );
+
+      const result=await response.json();
+
+      if(!response.ok || result!==true){
+        throw new Error(result?.message||'Återställningen misslyckades');
+      }
+
+      await loadOrders();
+
+    }catch(err){
+      alert('Kunde inte återställa: '+err.message);
+      restoreBtn.disabled=false;
+      restoreBtn.textContent='♻️ Återställ beställning';
     }
   });
 }
