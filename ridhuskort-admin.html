@@ -96,7 +96,7 @@ $('loginForm').addEventListener('submit',async e=>{
 });
 async function loadOrders(){
   const message=$('ordersMessage');const list=$('ordersList');list.replaceChildren();
-  if(!adminToken){message.textContent='Logga in för att visa beställningar.';return;}
+
   const btn=$('refreshOrders');btn.disabled=true;message.textContent='Hämtar beställningar…';
   try{
     const response=await fetch('https://demanqazbewubywncgst.supabase.co/rest/v1/rpc/ridhus_admin_list_orders',{
@@ -148,13 +148,13 @@ async function loadOrders(){
           method:'POST',
           headers:{
             'apikey':'sb_publishable_asApF37M5MQuVdovd5aKyw_X_lOPqMT',
-            'Authorization':'Bearer '+adminToken,
+            'Authorization':'Bearer '+token,
             'Content-Type':'application/json'
           },
           body:JSON.stringify({p_order_id:order.id})
         }
       );
-
+const token=await getAdminToken();
       const result = await response.json();
 
       if(!response.ok || result !== true){
