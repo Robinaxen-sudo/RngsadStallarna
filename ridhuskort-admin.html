@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<header><small>RINGSTADSTALLARNA</small><h1>RIDHUSKORT · ADMIN</h1><p class="muted">Din kontrollpanel för ridhuskort</p></header>
+<header><small>RINGSTADSTALLARNA</small><h1>RIDHUSKORT · ADMIN</h1><p class="muted">Din kontrollpanel för ridhuskort hos RingstadStallarna!</p></header>
 <main>
 <section class="panel login" id="loginPanel">
 <h2>🔐 Administratörsinloggning</h2><p class="muted">Logga in med ditt registrerade Supabase-konto.</p>
@@ -21,8 +21,8 @@
 <div class="topbar"><div><h2>Välkommen tillbaka! 🐴</h2><div id="signedInEmail" class="muted"></div></div><button type="button" id="logoutBtn">Logga ut</button></div>
 <div class="grid">
 <article class="tile"><h3>💰 Försäljning</h3><span class="pill">Kommande funktion</span><p>Här kommer försäljningsstatistik och bekräftade betalningar att visas.</p></article>
-<article class="tile"><h3>⏳ Väntande betalningar</h3><span class="pill">Kommande funktion</span><p>Här kommer du att kunna granska Swish-betalningar innan kort aktiveras.</p></article>
-<article class="tile"><h3>🎫 Aktiva ridhuskort</h3><span class="pill">Kommande funktion</span><p>Här visas giltighetstid och kundernas aktiva kort.</p></article>
+<article class="tile"><h3>⏳ Väntande Betalningar</h3><span class="pill">Kommande funktion</span><p>Här kommer du att kunna granska Swish-betalningar innan kort aktiveras.</p></article>
+<article class="tile"><h3>🎫 Aktiva Ridhuskort</h3><span class="pill">Kommande funktion</span><p>Här visas giltighetstid och kundernas aktiva kort.</p></article>
 <article class="tile"><h3>📅 Bokningar</h3><span class="pill">Kommande funktion</span><p>Här visas kortens användning och framtida bokningar.</p></article>
 <article class="tile"><h3>👥 Kunder</h3><span class="pill">Kommande funktion</span><p>Här kan du senare hantera kortinnehavare.</p></article>
 <article class="tile"><h3>⚙️ Inställningar</h3><span class="pill">Kommande funktion</span><p>Här kan du senare ändra priser och bokningsregler.</p></article>
@@ -38,9 +38,9 @@
   </button>
 </div>
 
-<div id="ordersList"></div></section><section class="panel orders" aria-labelledby="issuedTitle"><div class="orders-head"><h2 id="issuedTitle">🎫 Utfärdade ridhuskort</h2><button id="refreshCards" type="button">🔄 Uppdatera kort</button></div><p class="muted">Kort som har skapats efter godkänd betalning. Bokningskopplingen återstår.</p><p id="cardsMessage" class="orders-msg" role="status" aria-live="polite"></p><div id="issuedCardsList"></div></section><p class="status">✅ Administratörsinloggningen är aktiv. Beställningar och betalningar visas ännu inte i den här versionen.</p>
+<div id="ordersList"></div></section><section class="panel orders" aria-labelledby="issuedTitle"><div class="orders-head"><h2 id="issuedTitle">🎫 Utfärdade Ridhuskort</h2><button id="refreshCards" type="button">🔄 Uppdatera kort</button></div><p class="muted">Kort som har skapats efter godkänd betalning. Bokningskopplingen återstår.</p><p id="cardsMessage" class="orders-msg" role="status" aria-live="polite"></p><div id="issuedCardsList"></div></section><p class="status">✅ Administratörsinloggningen är aktiv. Beställningar och betalningar visas ännu inte i den här versionen.</p>
 </section>
-</main><footer><a href="https://ringstadstallarna.se/">Till startsidan</a></footer>
+</main><footer><a href="https://ringstadstallarna.se/">Till Startsidan</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (()=>{'use strict';
