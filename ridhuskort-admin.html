@@ -433,6 +433,20 @@ async function loadCards(){
       else if(card.remaining_uses===0)status='Förbrukat';
       else if(card.end_date)status='Inom giltighetstiden';
       row(article,'Giltighet',status);
+      if(
+  status==='Inom giltighetstiden' &&
+  (card.remaining_uses===null || card.remaining_uses>0)
+){
+  const bookBtn=add(article,'button','🐴 Boka ridtid');
+  bookBtn.type='button';
+  bookBtn.style.marginTop='15px';
+  bookBtn.style.background='#d4af37';
+  bookBtn.style.color='#111';
+
+  bookBtn.addEventListener('click',()=>{
+    window.location.href='ridhusbokning.html';
+  });
+}
     }
   }catch(err){message.textContent='Kunde inte hämta kort: '+(err.message||'Okänt fel');}
   finally{btn.disabled=false;}
