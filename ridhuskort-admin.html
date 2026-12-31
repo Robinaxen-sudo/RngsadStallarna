@@ -173,9 +173,10 @@ async function loadOrders(){
           if(!order.archived_at){
   const archiveBtn=add(article,'button','📁 Arkivera beställning');
   archiveBtn.type='button';
-  archiveBtn.style.background='#66501c';
+ archiveBtn.style.background='#65462F';
   archiveBtn.style.color='#fff';
   archiveBtn.style.marginTop='12px';
+            archiveBtn.style.marginRight='12px';
 
   archiveBtn.addEventListener('click',async()=>{
     if(!confirm('Vill du arkivera beställning '+order.id+'?'))return;
@@ -266,6 +267,7 @@ async function loadOrders(){
   deleteBtn.style.background = '#702626';
   deleteBtn.style.color = '#fff';
   deleteBtn.style.marginTop = '12px';
+        deleteBtn.style.marginRight = '12px';
 
   deleteBtn.addEventListener('click',async()=>{
 
@@ -315,7 +317,8 @@ async function loadOrders(){
 if(order.payment_status==='pending'){
   const cancelBtn=add(article,'button','❌ Avbryt beställning');
   cancelBtn.type='button';
-  cancelBtn.style.background='#8b2929';
+cancelBtn.style.background='#C9AD72';
+cancelBtn.style.color='#241C12';
   cancelBtn.style.color='#fff';
   cancelBtn.style.marginTop='12px';
 
