@@ -140,7 +140,9 @@ async function loadOrders(){
     deleteBtn.disabled = true;
     deleteBtn.textContent = 'Raderar…';
 
-    try{
+       try{
+      const token = await getAdminToken();
+
       const response = await fetch(
         'https://demanqazbewubywncgst.supabase.co/rest/v1/rpc/ridhus_admin_delete_order',
         {
@@ -153,7 +155,6 @@ async function loadOrders(){
           body:JSON.stringify({p_order_id:order.id})
         }
       );
-const token=await getAdminToken();
       const result = await response.json();
 
       if(!response.ok || result !== true){
@@ -165,7 +166,7 @@ const token=await getAdminToken();
     }catch(err){
       alert('Kunde inte radera: '+err.message);
       deleteBtn.disabled = false;
-      deleteBtn.textContent = '🗑️ Radera testbeställning';
+     deleteBtn.textContent = '🗑️ RADERA beställning';
     }
   });
 }
