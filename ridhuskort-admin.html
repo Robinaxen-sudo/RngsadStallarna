@@ -366,13 +366,16 @@ cancelBtn.style.color='#241C12';
         const box=add(article,'div','','approval');
         add(box,'label','Swish-referensnummer');
         const ref=document.createElement('input');ref.type='text';ref.placeholder='Ange referens från Swish Företag';ref.maxLength=100;ref.autocomplete='off';box.append(ref);
-        add(box,'p','Kontrollera att mottagare, belopp och referens stämmer i Swish Företag innan du godkänner.','approval-warning');
-        const button=add(box,'button','✅ Godkänn betalning');button.type='button';
+        add(box,'p','Kontrollera att Mottagare, Belopp och Referens stämmer i Swish-Företag innan du godkänner.','approval-warning');
+const button=add(box,'button','✅ Godkänn betalning');
+button.type='button';
+button.style.background='#2E6B4A';
+button.style.color='#FFFFFF';
         const msg=add(box,'p','','approval-msg');msg.setAttribute('role','status');
         button.addEventListener('click',async()=>{
           const reference=ref.value.trim();
           if(reference.length<4){msg.textContent='Ange ett Swish-referensnummer (minst 4 tecken).';return;}
-          if(!confirm('Har du själv kontrollerat att '+Number(order.amount_sek).toLocaleString('sv-SE')+' kr kommit in i Swish Företag för denna beställning?'))return;
+          if(!confirm('Har du själv kontrollerat att '+Number(order.amount_sek).toLocaleString('sv-SE')+' kr kommit in i Swish-Företag för denna beställning?'))return;
           button.disabled=true;msg.textContent='Registrerar betalningen…';
           try{
             const paymentFunction = order.card_type_id === 'day'
